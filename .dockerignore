@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+.git
+.gitignore
+_backup
+_modelos-premium
+*.md
+.env*
+!.env.example
+.DS_Store
+Thumbs.db
+terminals
+agent-transcripts
+*.log
