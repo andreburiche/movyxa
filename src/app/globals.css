@@ -1,26 +1,575 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Curvas de movimento: saída forte para UI e entrada/saída forte para deslocamentos. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* Cores semânticas MOVYXA (identidade verde: "Gestão que move") */
+  --color-background: #eff5ec;
+  --color-surface: #ffffff;
+  --color-surface-dark: #0b1a12;
+  --color-surface-darker: #04170d;
+  --color-surface-elevated: #0c2a19;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-text-primary: #0b1a12;
+  --color-text-secondary: #45594c;
+  --color-text-inverse: #f3f8f1;
+  --color-text-inverse-muted: #a8c0ae;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-border: #dbe6d9;
+  --color-border-dark: rgb(255 255 255 / 0.1);
+
+  --color-primary: #12803a;
+  --color-primary-soft: #e5f4d6;
+  --color-secondary: #0b5d2c;
+  --color-lime: #c8f031;
+  --color-leaf: #1fb54a;
+  --color-secondary-soft: #e1efe5;
+  --color-accent: #c8f031;
+  --color-magenta: #9ad21c;
+  --color-success: #10b981;
+  /* Foco: ≥ 3:1 sobre fundos claros (violeta) e escuros (ciano). */
+  --color-focus: #0f7a34;
+  --color-focus-dark: #c8f031;
+
+  /* Tipografia */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-script: var(--font-caveat), "Segoe Script", cursive;
+
+  /* Escala pela largura da coluna (requer ancestral @container) para manter as quebras do H1. */
+  --text-display: clamp(1.875rem, 10.4cqi, 4.75rem);
+  --text-display--line-height: 1.06;
+  --text-heading: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  --text-heading--line-height: 1.12;
+  --text-title: clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem);
+  --text-title--line-height: 1.25;
+  --text-lead: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lead--line-height: 1.65;
+
+  /* Espaçamento vertical padrão das seções (py-section, pt-section, pb-section) */
+  --spacing-section: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+
+  /* Sombras e raios */
+  --shadow-card: 0 1px 2px rgb(4 23 13 / 0.04), 0 8px 24px -12px rgb(4 23 13 / 0.12);
+  --shadow-card-hover: 0 2px 4px rgb(4 23 13 / 0.05), 0 24px 48px -20px rgb(6 61 31 / 0.35);
+  --shadow-glow: 0 30px 80px -30px rgb(31 181 74 / 0.55);
+  --radius-card: 1.25rem;
+
+  /* Animações */
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-delayed: float 7s ease-in-out 1.5s infinite;
+  --animate-gradient: gradient-pan 10s ease infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes gradient-pan {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Declarado como @utility para aceitar variantes (ex.: after:bg-brand-gradient). */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(100deg, #d6f74a 0%, #8be03c 40%, #2fc35a 75%, #1a9e4a 100%);
+  background-size: 200% 200%;
+}
+
+@keyframes drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    /* Palavras longas quebram em telas estreitas ou com espaçamento de texto ampliado (WCAG 1.4.12). */
+    overflow-wrap: anywhere;
+  }
+
+  :root {
+    --focus-ring: var(--color-focus);
+  }
+
+  header,
+  footer,
+  dialog,
+  .bg-hero,
+  .bg-surface-darker,
+  .focus-ring-dark {
+    --focus-ring: var(--color-focus-dark);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  ::selection {
+    background: rgb(200 240 49 / 0.45);
+  }
+}
+
+@layer components {
+  .text-gradient-dark {
+    color: #c8f031;
+  }
+
+  .text-gradient-light {
+    color: #12803a;
+  }
+
+  .bg-hero {
+    background:
+      radial-gradient(60% 55% at 78% 35%, rgb(31 181 74 / 0.28) 0%, transparent 70%),
+      radial-gradient(45% 45% at 95% 80%, rgb(200 240 49 / 0.18) 0%, transparent 70%),
+      radial-gradient(40% 40% at 10% 10%, rgb(11 93 44 / 0.2) 0%, transparent 70%),
+      var(--color-surface-darker);
+  }
+
+  .bg-grid-dark,
+  .bg-grid-light {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(70% 70% at 50% 40%, #000 30%, transparent 100%);
+  }
+
+  .bg-grid-dark {
+    --grid-line: rgb(255 255 255 / 0.04);
+  }
+
+  .bg-grid-light {
+    --grid-line: rgb(31 181 74 / 0.07);
+  }
+
+  /* Card com borda em gradiente revelada no hover/foco. */
+  .card-tech,
+  .card-tech-dark {
+    position: relative;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    transition:
+      translate 0.3s var(--ease-out),
+      box-shadow 0.3s var(--ease-out),
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .card-tech {
+    --card-border: var(--color-border);
+    --card-bg: linear-gradient(180deg, #ffffff 0%, rgb(255 255 255 / 0.88) 100%);
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-tech-dark {
+    --card-border: rgb(255 255 255 / 0.1);
+    --card-bg: linear-gradient(180deg, rgb(255 255 255 / 0.06) 0%, rgb(255 255 255 / 0.02) 100%);
+  }
+
+  .card-tech::before,
+  .card-tech-dark::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #0b5d2c 0%, #16a34a 50%, #9ad21c 100%);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .card-tech:hover,
+  .card-tech:focus-within,
+  .card-tech-dark:hover,
+  .card-tech-dark:focus-within {
+    translate: 0 -4px;
+    border-color: transparent;
+  }
+
+  .card-tech:hover,
+  .card-tech:focus-within {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .card-tech-dark:hover,
+  .card-tech-dark:focus-within {
+    box-shadow: 0 24px 60px -30px rgb(31 181 74 / 0.7);
+  }
+
+  .card-tech:hover::before,
+  .card-tech:focus-within::before,
+  .card-tech-dark:hover::before,
+  .card-tech-dark:focus-within::before {
+    opacity: 1;
+  }
+
+  /* Revelação progressiva (ativada apenas com JS) */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.6s var(--ease-out),
+      transform 0.6s var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js [data-reveal][data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Alto contraste do sistema: texto em gradiente (color: transparent) ficaria invisível. */
+@media (forced-colors: active) {
+  .text-gradient-dark,
+  .text-gradient-light {
+    background: none;
+    color: CanvasText;
+  }
+
+  .card-tech::before,
+  .card-tech-dark::before {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* ==========================================================================
+   Redesenho da home (2026-12) — animações refinadas
+   ========================================================================== */
+
+@keyframes rise-in {
+  from { transform: translateY(105%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes fade-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes word-in {
+  from { transform: translateY(70%); opacity: 0; filter: blur(8px); }
+  to { transform: none; opacity: 1; filter: none; }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.12) translate(-1.5%, -1%); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes grow-bar {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(var(--p, 1)); }
+}
+
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+
+@keyframes spin-slow {
+  to { rotate: 360deg; }
+}
+
+@keyframes faq-open {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@layer components {
+  .anim-rise {
+    animation: rise-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .anim-fade-up {
+    animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .anim-word {
+    animation: word-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Vidro fosco */
+  .glass {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.04));
+    border: 1px solid rgb(255 255 255 / 0.16);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background: rgb(12 42 25 / 0.94);
+    }
+  }
+
+  /* Faixa infinita */
+  .marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-duration, 40s) linear infinite;
+  }
+
+  .marquee-track[data-direction="reverse"] {
+    animation-direction: reverse;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Zoom lento em fotos */
+  .kenburns {
+    animation: kenburns 22s ease-in-out infinite alternate;
+  }
+
+  /* Brilho que segue o cursor (posição definida por MotionEffects) */
+  .spotlight {
+    position: relative;
+  }
+
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      380px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(255 255 255 / 0.16),
+      transparent 45%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .card-tech.spotlight::after {
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(31 181 74 / 0.1),
+      transparent 50%
+    );
+  }
+
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+
+  /* Anel pulsante do botão flutuante */
+  .pulse-ring {
+    animation: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  /* Barra de progresso de rolagem */
+  .scroll-progress {
+    transform: scaleX(var(--scroll-progress, 0));
+    transform-origin: left;
+  }
+
+  [data-parallax] {
+    will-change: transform;
+  }
+
+  .faq-item[open] .faq-body {
+    animation: faq-open 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Variações da revelação progressiva: data-reveal="left|right|zoom|blur" */
+  .js [data-reveal="left"],
+  .js [data-reveal="right"],
+  .js [data-reveal="zoom"],
+  .js [data-reveal="blur"] {
+    transition:
+      opacity 0.75s var(--ease-out),
+      transform 0.75s var(--ease-out),
+      filter 0.75s var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js [data-reveal="left"] {
+    transform: translateX(-32px);
+  }
+
+  .js [data-reveal="right"] {
+    transform: translateX(32px);
+  }
+
+  .js [data-reveal="zoom"] {
+    transform: scale(0.94);
+  }
+
+  .js [data-reveal="blur"] {
+    transform: translateY(24px);
+    filter: blur(10px);
+  }
+
+  .js [data-reveal][data-visible="true"] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    filter: none;
+  }
+
+  .marquee-track,
+  .kenburns,
+  .pulse-ring {
+    animation: none !important;
+  }
+
+  [data-parallax] {
+    transform: none !important;
+  }
+
+  .js [data-reveal][data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Rodada 2 — rolagem conectada ("Fio Movyxa" e cenas)
+   ========================================================================== */
+@layer components {
+  .scroll-thread .thread-node-halo {
+    fill: #c8f031;
+    opacity: 0;
+    transform: scale(0.4);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .scroll-thread .thread-node-dot {
+    fill: #f3f8f1;
+    stroke: rgb(31 181 74 / 0.45);
+    stroke-width: 2;
+    transition: fill 0.4s ease, stroke 0.4s ease;
+  }
+
+  .scroll-thread .is-active .thread-node-halo {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+
+  .scroll-thread .is-active .thread-node-dot {
+    fill: #c8f031;
+    stroke: #0b5d2c;
+  }
+
+  /* Topo: o vídeo vira um quadro arredondado e o texto sobe enquanto a página rola. */
+  .hero-scene .hero-media {
+    clip-path: inset(
+      calc(var(--exit, 0) * 7%) calc(var(--exit, 0) * 5%) calc(var(--exit, 0) * 9%)
+        round calc(var(--exit, 0) * 56px)
+    );
+  }
+
+  .hero-scene .hero-copy {
+    transform: translate3d(0, calc(var(--exit, 0) * -90px), 0);
+    opacity: calc(1 - var(--exit, 0) * 1.3);
+  }
+
+  /* Seções que "sobem" sobre a anterior conforme entram na tela. */
+  [data-scene="rise"] {
+    border-radius: calc((1 - var(--enter, 1)) * 56px) calc((1 - var(--enter, 1)) * 56px) 0 0;
+  }
+
+  [data-scene="rise"] > :first-child {
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+  }
+}
+
+/* ==========================================================================
+   Rodada 3 — vitrine em cascata e manto de partículas
+   ========================================================================== */
+@layer components {
+  .cloak-headline {
+    color: #c8f031;
+  }
+}
+
+@media (forced-colors: active) {
+  .cloak-headline {
+    background: none;
+    color: CanvasText;
+  }
 }

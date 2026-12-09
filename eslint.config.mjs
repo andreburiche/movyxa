@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Modelos premium (site estático publicado à parte na Vercel):
+    "_modelos-premium/**",
   ]),
 ]);
 
