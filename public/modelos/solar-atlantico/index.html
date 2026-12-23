@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Residencial Solar Atlântico · Lançamento frente mar</title>
+<meta name="description" content="Modelo de site MOVYXA para incorporadoras: chegada cinematográfica à torre pela rolagem, plantas, lazer, localização e agendamento de visita.">
+<meta name="theme-color" content="#0a0f17">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<script>document.documentElement.className+=" js"</script>
+<style>
+:root{--night:#0a0f17;--night2:#111925;--sand:#f3eee6;--sand2:#e9e1d4;--gold:#d2b07a;--gold2:#e7cfa4;--ink:#141a24;--muted:#6e7480;--glass:rgb(14 20 30/.48);--gl:rgb(255 255 255/.14);--ease:cubic-bezier(.22,1,.36,1)}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--sand)}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;letter-spacing:-.015em}
+.serif em,em.g{font-style:italic;color:var(--gold)}
+.k{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+/* header em pílula de vidro */
+.hd{position:fixed;z-index:60;top:14px;left:50%;transform:translateX(-50%);width:min(1360px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.5rem .5rem .5rem 1.1rem;border-radius:18px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1px solid var(--gl);color:#fff}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-weight:600;letter-spacing:.2em;font-size:.74rem}
+.logo i{width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font:500 1.05rem/1 "Cormorant Garamond",serif;color:var(--gold);letter-spacing:0}
+.nav{display:flex;gap:.2rem}
+.nav a{text-decoration:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:.65rem .95rem;border-radius:11px;color:rgb(255 255 255/.75)}
+.nav a:hover{background:rgb(255 255 255/.08);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:46px;padding:.75rem 1.3rem;border-radius:12px;font-weight:600;font-size:.86rem;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .35s var(--ease),background .3s,color .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#17120a}.btn-gold:hover{background:var(--gold2)}
+.btn-glass{background:rgb(255 255 255/.08);border-color:var(--gl);color:#fff;backdrop-filter:blur(10px)}
+.btn-dark{background:var(--night);color:#fff}.btn-dark:hover{background:#1b2533}
+.btn svg{width:16px;height:16px}
+.menu-btn{display:none;min-height:44px;padding:0 1rem;border-radius:11px;border:1px solid var(--gl);background:transparent;color:#fff;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+@media (max-width:960px){.nav,.hd .btn{display:none}.menu-btn{display:block}
+ .nav.is-open{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);left:0;right:0;padding:.6rem;border-radius:18px;background:rgb(10 15 23/.96);border:1px solid var(--gl)}
+ .nav.is-open a{font-size:.95rem;padding:1rem}}
+
+/* ===== Chegada à torre (presa à rolagem) ===== */
+.approach{position:relative;height:560vh;background:var(--night)}
+.view{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff;isolation:isolate}
+.sc{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease)}
+.sc.on{opacity:1}
+.sc>video,.sc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transform-origin:var(--o,50% 50%);will-change:transform}
+.view::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgb(10 15 23/.72),rgb(10 15 23/.1) 45%,rgb(10 15 23/0) 60%,rgb(10 15 23/.35)),linear-gradient(0deg,rgb(10 15 23/.85),transparent 42%)}
+.ui{position:absolute;inset:0;z-index:2;pointer-events:none}
+.ui>*{pointer-events:auto}
+/* painel esquerdo */
+.panel{position:absolute;left:max(1.5rem,calc((100vw - 1360px)/2 + .5rem));top:7.5rem;width:min(360px,30vw);display:grid;gap:1.2rem}
+.panel p{margin:0;color:rgb(255 255 255/.78);font-size:.92rem;line-height:1.65}
+.idx{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+.idx button{all:unset;cursor:pointer;display:flex;align-items:center;gap:.9rem;padding:.35rem 0;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgb(255 255 255/.45);transition:color .4s}
+.idx button i{font-style:normal;font-variant-numeric:tabular-nums;width:1.6rem}
+.idx button b{display:block;height:1px;width:18px;background:currentColor;transition:width .6s var(--ease)}
+.idx button[aria-current=true]{color:#fff}.idx button[aria-current=true] b{width:46px;background:var(--gold)}
+/* cartões flutuantes */
+.chips{position:absolute;right:max(1.5rem,calc((100vw - 1360px)/2 + .5rem));top:7.5rem;display:grid;gap:.7rem;justify-items:end}
+.chip{min-width:150px;padding:.9rem 1.1rem;border-radius:16px;background:var(--glass);border:1px solid var(--gl);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.chip b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:2rem;line-height:1;color:#fff}
+.chip span{font-size:.72rem;letter-spacing:.08em;color:rgb(255 255 255/.65)}
+.chip.swap{opacity:0;transform:translateY(10px)}
+/* título grande e próximo */
+.title{position:absolute;left:max(1.5rem,calc((100vw - 1360px)/2 + .5rem));right:max(1.5rem,calc((100vw - 1360px)/2 + .5rem));bottom:2rem;display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem}
+.title .k{color:var(--gold);display:flex;align-items:center;gap:.8rem}
+.title .k::before{content:"";width:40px;height:1px;background:currentColor}
+.title h1,.title h2{font-size:clamp(2.8rem,6vw,6.4rem);line-height:.92;margin:.6rem 0 0;max-width:15ch;transition:opacity .5s var(--ease),transform .8s var(--ease)}
+.title .swap{opacity:0;transform:translateY(16px)}
+.next{display:flex;align-items:center;gap:.9rem;padding:.5rem;padding-right:1.1rem;border-radius:18px;background:var(--glass);border:1px solid var(--gl);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-decoration:none;flex-shrink:0}
+.next img{width:110px;height:72px;border-radius:12px;object-fit:cover}
+.next small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:rgb(255 255 255/.55)}
+.next strong{font-weight:500;font-size:.95rem}
+.prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgb(255 255 255/.12)}
+.prog i{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(var(--p,0))}
+.hint{position:absolute;left:50%;bottom:1.4rem;transform:translateX(-50%);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:rgb(255 255 255/.7);display:flex;flex-direction:column;align-items:center;gap:.6rem;transition:opacity .4s}
+.hint i{width:1px;height:38px;background:linear-gradient(var(--gold),transparent);animation:hint 1.8s var(--ease) infinite;transform-origin:top}
+@keyframes hint{0%{transform:scaleY(0)}70%{transform:scaleY(1)}100%{opacity:0}}
+@media (max-width:960px){
+ .panel{top:auto;bottom:auto;left:1.25rem;right:1.25rem;width:auto;top:6rem}
+ .panel p{display:none}
+ .idx{display:flex;gap:.35rem}.idx button{font-size:0;padding:.4rem 0}.idx button i{display:none}.idx button b{width:22px}.idx button[aria-current=true] b{width:40px}
+ .chips{top:auto;bottom:calc(2rem + 9.5rem);right:1.25rem;justify-items:end}.chip{min-width:0;padding:.7rem .9rem}.chip b{font-size:1.5rem}.chip:nth-child(2){display:none}
+ .title{flex-direction:column;align-items:flex-start;bottom:1.6rem}
+ .title h1,.title h2{font-size:clamp(2.7rem,12vw,4.4rem);max-width:none}
+ .next{display:none}.hint{display:none}
+}
+/* sem JS / movimento reduzido */
+html:not(.js) .approach,.no-motion .approach{height:auto}
+html:not(.js) .view,.no-motion .view{position:relative;height:100svh}
+html:not(.js) .sc:first-child,.no-motion .sc:first-child{opacity:1}
+
+/* ===== seções ===== */
+section{scroll-margin-top:90px}
+.sec{padding:clamp(5rem,11vw,9rem) 0}
+.h2{font-size:clamp(2.6rem,6vw,5rem);line-height:.98;margin:1rem 0 1.2rem}
+.lead{font-size:1.04rem;line-height:1.75;color:var(--muted);max-width:50ch}
+.statement{max-width:1100px;margin:0 auto;text-align:center}
+.statement p{font-family:"Cormorant Garamond",serif;font-size:clamp(1.9rem,4.4vw,3.6rem);line-height:1.12;margin:1.2rem 0 0;letter-spacing:-.01em}
+.statement p span{color:#b9b2a6}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--sand2);border:1px solid var(--sand2);border-radius:24px;overflow:hidden;margin-top:clamp(3rem,7vw,5rem)}
+@media (min-width:860px){.nums{grid-template-columns:repeat(4,1fr)}}
+.nums div{background:var(--sand);padding:1.6rem 1.4rem}
+.nums b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2.4rem,4.6vw,3.6rem);line-height:1}
+.nums span{font-size:.82rem;color:var(--muted)}
+/* plantas, estilo configurador */
+.dark{background:var(--night);color:#fff}.dark .lead{color:rgb(255 255 255/.62)}
+.cfg{display:grid;gap:1rem;margin-top:3rem}
+@media (min-width:1000px){.cfg{grid-template-columns:1.55fr 1fr}}
+.stagepic{position:relative;border-radius:28px;overflow:hidden;min-height:clamp(340px,52vw,620px);isolation:isolate;background:var(--night2)}
+.stagepic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:opacity .6s var(--ease),transform 1.6s var(--ease)}
+.stagepic:hover img{transform:scale(1.04)}
+.stagepic::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgb(10 15 23/.85),transparent 50%)}
+.stagepic .cap{position:absolute;left:1.4rem;right:1.4rem;bottom:1.3rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.stagepic h3{font-size:clamp(2.4rem,5vw,4.2rem);margin:0;line-height:.9}
+.stagepic .float{position:absolute;top:1.2rem;right:1.2rem;display:grid;gap:.5rem}
+.stagepic .float div{padding:.7rem .95rem;border-radius:14px;background:var(--glass);border:1px solid var(--gl);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-align:right}
+.stagepic .float b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.6rem;line-height:1}
+.stagepic .float span{font-size:.7rem;color:rgb(255 255 255/.65)}
+.side{display:grid;gap:1rem;align-content:start}
+.box{padding:1.3rem;border-radius:22px;background:var(--night2);border:1px solid rgb(255 255 255/.07)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.tabs button{min-height:52px;border-radius:12px;border:1px solid rgb(255 255 255/.1);background:transparent;color:rgb(255 255 255/.6);font-weight:600;cursor:pointer;font-size:.86rem;line-height:1.2}
+.tabs button small{display:block;font-weight:400;font-size:.72rem;opacity:.8}
+.tabs button[aria-selected=true]{background:var(--sand);color:var(--ink);border-color:var(--sand)}
+.spec{list-style:none;margin:0;padding:0}
+.spec li{display:flex;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid rgb(255 255 255/.08);font-size:.92rem}
+.spec li:last-child{border:0}.spec span{color:rgb(255 255 255/.6)}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.price b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:2.2rem}.price small{color:rgb(255 255 255/.55);font-size:.82rem}
+/* lazer: galeria horizontal presa */
+.hscroll{position:relative;height:300vh;background:var(--sand)}
+.hpin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2.2rem}
+.htrack{display:flex;gap:1.2rem;padding-left:max(1.5rem,calc((100vw - 1360px)/2 + .5rem));will-change:transform}
+.hcard{position:relative;flex:0 0 clamp(280px,34vw,520px);aspect-ratio:4/5;border-radius:28px;overflow:hidden;color:#fff;isolation:isolate}
+.hcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
+.hcard:hover img{transform:scale(1.06)}
+.hcard::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgb(10 15 23/.85),transparent 50%)}
+.hcard .n{position:absolute;top:1.2rem;left:1.3rem;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.3rem;color:var(--gold2)}
+.hcard div{position:absolute;left:1.4rem;right:1.4rem;bottom:1.4rem}
+.hcard h3{font-size:2.1rem;margin:0 0 .35rem;line-height:1}.hcard p{margin:0;font-size:.9rem;color:rgb(255 255 255/.78)}
+@media (max-width:960px){.hscroll{height:auto}.hpin{position:relative;height:auto;padding:5rem 0}.htrack{overflow-x:auto;scroll-snap-type:x mandatory;padding-right:1.25rem;scrollbar-width:none;transform:none!important}.hcard{flex-basis:78vw;scroll-snap-align:start}}
+/* localização */
+.loc{display:grid;gap:3rem;align-items:center}
+@media (min-width:960px){.loc{grid-template-columns:1fr 1fr;gap:5rem}}
+.dist{list-style:none;padding:0;margin:0}
+.dist li{display:grid;grid-template-columns:5.2rem 1fr auto;gap:1rem;align-items:baseline;padding:1.15rem 0;border-bottom:1px solid var(--sand2)}
+.dist b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.9rem;color:#a9874f}
+.dist small{color:var(--muted)}
+.locpic{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;max-height:640px}
+.locpic img{width:100%;height:100%;object-fit:cover}
+.locpic span{position:absolute;left:1rem;bottom:1rem;padding:.55rem .9rem;border-radius:999px;background:rgb(10 15 23/.6);backdrop-filter:blur(10px);color:#fff;font-size:.8rem}
+/* visita */
+.visit{position:relative;isolation:isolate;color:#fff;border-radius:36px;overflow:hidden;padding:clamp(1.6rem,5vw,4.5rem);display:grid;gap:2.5rem;margin-inline:auto}
+.visit>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.visit::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(10 15 23/.9),rgb(10 15 23/.55))}
+@media (min-width:960px){.visit{grid-template-columns:1fr 1fr;gap:4rem;align-items:center}}
+.visit .lead{color:rgb(255 255 255/.75)}
+form.fields{display:grid;gap:.9rem;padding:clamp(1.2rem,3vw,1.8rem);border-radius:24px;background:var(--glass);border:1px solid var(--gl);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+@media (min-width:560px){form.fields{grid-template-columns:1fr 1fr}.fields .full{grid-column:1/-1}}
+label{display:grid;gap:.45rem;font-size:.8rem;color:rgb(255 255 255/.72)}
+input,select{min-height:52px;padding:.8rem 1rem;border-radius:13px;border:1px solid rgb(255 255 255/.16);background:rgb(10 15 23/.55);color:#fff;font-size:1rem}
+select option{color:#111}
+input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgb(210 176 122/.25)}
+.note{font-size:.76rem;color:rgb(255 255 255/.55);margin:0}
+footer{padding:3rem 0 6.5rem;font-size:.8rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border-top:1px solid var(--sand2);padding-top:2rem}
+.wide{width:min(1360px,100% - 2.5rem);margin-inline:auto}
+</style>
+</head>
+<body>
+<header class="hd">
+  <a class="logo" href="#topo"><i>S</i>SOLAR ATLÂNTICO</a>
+  <nav class="nav" id="menu" aria-label="Principal"><a href="#projeto">O projeto</a><a href="#plantas">Plantas</a><a href="#lazer">Lazer</a><a href="#local">Localização</a></nav>
+  <a class="btn btn-gold" href="#visita">Agendar visita</a>
+  <button class="menu-btn" data-menu-toggle aria-controls="menu" aria-expanded="false">Menu</button>
+</header>
+
+<main id="topo">
+  <section class="approach" data-cinema id="approach" aria-label="Chegada à torre">
+    <div class="view">
+      <div class="sc on" data-z="1.0,1.18" data-o="50% 45%"><video data-src="https://assets.mixkit.co/videos/49845/49845-1080.mp4" data-src-mobile="https://assets.mixkit.co/videos/49871/49871-720.mp4" poster="https://assets.mixkit.co/videos/49845/49845-thumb-720-0.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div>
+      <div class="sc" data-z="1.0,1.35" data-o="55% 40%"><img src="https://images.unsplash.com/photo-1789033202899-fa74341fff96?auto=format&fit=crop&w=2000&q=75" alt="Fachada curva da torre com varandas iluminadas à noite"></div>
+      <div class="sc" data-z="1.18,1.0" data-o="50% 50%"><img src="https://images.unsplash.com/photo-1595039357995-905cad2933e3?auto=format&fit=crop&w=2000&q=75" alt="Varandas de vidro sobrepostas" loading="lazy"></div>
+      <div class="sc" data-z="1.12,1.0" data-o="40% 50%"><img src="https://images.unsplash.com/photo-1779903726785-7cf25bed78f7?auto=format&fit=crop&w=2000&q=75" alt="Sala de jantar com paredes de vidro e vista para o mar" loading="lazy"></div>
+      <div class="sc" data-z="1.0,1.12" data-o="60% 55%"><img src="https://images.unsplash.com/photo-1774423864869-702b21c2490a?auto=format&fit=crop&w=2000&q=75" alt="Sala de estar com janelas amplas ao pôr do sol sobre o mar" loading="lazy"></div>
+      <div class="ui">
+        <div class="panel">
+          <span class="k" style="color:var(--gold)">Lançamento · Frente mar</span>
+          <p>32 andares, uma unidade por andar e varandas curvas de ponta a ponta. Role para chegar ao seu andar.</p>
+          <ul class="idx" id="idx">
+            <li><button type="button" aria-current="true"><i>01</i><b></b>A torre</button></li>
+            <li><button type="button"><i>02</i><b></b>A fachada</button></li>
+            <li><button type="button"><i>03</i><b></b>A varanda</button></li>
+            <li><button type="button"><i>04</i><b></b>O living</button></li>
+            <li><button type="button"><i>05</i><b></b>O pôr do sol</button></li>
+          </ul>
+        </div>
+        <div class="chips" id="chips">
+          <div class="chip"><b>32</b><span>andares</span></div>
+          <div class="chip"><b>280 m²</b><span>privativos</span></div>
+        </div>
+        <div class="title">
+          <div>
+            <span class="k" id="tk">Residencial Solar Atlântico</span>
+            <h1 class="serif" id="tt">Viver no alto, <em>com o mar inteiro</em> à frente.</h1>
+          </div>
+          <a class="next" href="#projeto" id="next"><img id="nextImg" src="https://images.unsplash.com/photo-1789033202899-fa74341fff96?auto=format&fit=crop&w=300&q=60" alt=""><span><small>A seguir</small><strong id="nextTxt">A fachada</strong></span></a>
+        </div>
+        <div class="hint" id="hint"><i></i>Role para subir</div>
+        <div class="prog"><i id="prog"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projeto" class="sec">
+    <div class="wide statement">
+      <span class="k" style="color:#a9874f">O projeto</span>
+      <p>Uma torre que gira alguns graus a cada andar. <span>Assim, toda varanda recebe o sol da manhã</span> e nenhuma perde o pôr do sol.</p>
+      <div class="nums">
+        <div><b data-count="32">32</b><span>andares, 1 unidade por andar</span></div>
+        <div><b>3,10 m</b><span>pé-direito livre</span></div>
+        <div><b data-count="42">42</b><span>m² de varanda gourmet</span></div>
+        <div><b>Dez/28</b><span>previsão de entrega</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plantas" class="sec dark">
+    <div class="wide">
+      <span class="k" style="color:var(--gold)">Plantas</span>
+      <h2 class="h2 serif">Escolha a sua <em>altura.</em></h2>
+      <p class="lead">Três tipologias, todas com varanda gourmet integrada e suíte master voltada para o mar.</p>
+      <div class="cfg">
+        <div class="stagepic">
+          <img id="planImg" src="https://images.unsplash.com/photo-1680416124510-5eae1beca412?auto=format&fit=crop&w=1800&q=75" alt="Living integrado à cozinha do apartamento Tipo">
+          <div class="float"><div><b id="fArea">280 m²</b><span>área privativa</span></div><div><b id="fFloor">5º ao 30º</b><span>andares</span></div></div>
+          <div class="cap"><h3 class="serif" id="planName">Tipo</h3><span style="font-size:.78rem;color:rgb(255 255 255/.6)">Decorado · imagem ilustrativa</span></div>
+        </div>
+        <div class="side">
+          <div class="box"><div class="tabs" role="tablist" aria-label="Tipologias" id="planTabs">
+            <button role="tab" id="t1" aria-controls="s1" aria-selected="false" tabindex="-1">Garden<small>220 m²</small></button>
+            <button role="tab" id="t2" aria-controls="s2" aria-selected="true">Tipo<small>280 m²</small></button>
+            <button role="tab" id="t3" aria-controls="s3" aria-selected="false" tabindex="-1">Cobertura<small>520 m²</small></button>
+          </div></div>
+          <div class="box">
+            <ul class="spec" role="tabpanel" id="s1" aria-labelledby="t1" hidden><li>Suítes<span>3</span></li><li>Jardim privativo<span>85 m²</span></li><li>Vagas<span>3</span></li><li>Destaque<span>piscina no jardim</span></li></ul>
+            <ul class="spec" role="tabpanel" id="s2" aria-labelledby="t2"><li>Suítes<span>4</span></li><li>Varanda gourmet<span>42 m²</span></li><li>Vagas<span>4</span></li><li>Destaque<span>vista 180° do mar</span></li></ul>
+            <ul class="spec" role="tabpanel" id="s3" aria-labelledby="t3" hidden><li>Suítes<span>5</span></li><li>Piscina privativa<span>sim</span></li><li>Vagas<span>5</span></li><li>Destaque<span>terraço de 140 m²</span></li></ul>
+          </div>
+          <div class="box">
+            <div class="price"><b id="price">R$ 4,9 mi</b><small>a partir de · tabela fictícia</small></div>
+            <a class="btn btn-gold" href="#visita" style="width:100%">Quero visitar o decorado</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lazer" class="hscroll">
+    <div class="hpin">
+      <div class="wide"><span class="k" style="color:#a9874f">Lazer</span><h2 class="h2 serif" style="margin-bottom:0">O resort fica <em>no térreo.</em></h2></div>
+      <div class="htrack" id="htrack">
+        <article class="hcard"><img src="https://assets.mixkit.co/videos/9902/9902-thumb-720-0.jpg" alt="" loading="lazy"><span class="n">i.</span><div><h3 class="serif">Piscina de borda infinita</h3><p>Raia de 25 m aquecida, voltada para o mar.</p></div></article>
+        <article class="hcard"><img src="https://images.unsplash.com/photo-1652064132636-d0bea258cc85?auto=format&fit=crop&w=1000&q=75" alt="" loading="lazy"><span class="n">ii.</span><div><h3 class="serif">Spa com vista</h3><p>Sauna, sala de massagem e hidro de frente para a baía.</p></div></article>
+        <article class="hcard"><img src="https://assets.mixkit.co/videos/44500/44500-thumb-720-0.jpg" alt="" loading="lazy"><span class="n">iii.</span><div><h3 class="serif">Rooftop lounge</h3><p>Bar, fire pit e o melhor pôr do sol da orla.</p></div></article>
+        <article class="hcard"><img src="https://images.unsplash.com/photo-1758526116315-361575027838?auto=format&fit=crop&w=1000&q=75" alt="" loading="lazy"><span class="n">iv.</span><div><h3 class="serif">Jardins suspensos</h3><p>Paisagismo nativo em todas as varandas do 1º ao 8º andar.</p></div></article>
+        <article class="hcard"><img src="https://assets.mixkit.co/videos/4446/4446-thumb-720-0.jpg" alt="" loading="lazy"><span class="n">v.</span><div><h3 class="serif">Concierge náutico</h3><p>Parceria com a marina a 600 m do prédio.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="local" class="sec">
+    <div class="wide loc">
+      <div>
+        <span class="k" style="color:#a9874f">Localização</span>
+        <h2 class="h2 serif">Tudo perto. <em>O mar mais ainda.</em></h2>
+        <p class="lead" style="margin-bottom:1.5rem">Na avenida da orla, entre a marina e o centro gastronômico.</p>
+        <ul class="dist">
+          <li><b>30 s</b>Areia da praia<small>a pé</small></li>
+          <li><b>6 min</b>Marina e clube náutico<small>a pé</small></li>
+          <li><b>8 min</b>Escolas bilíngues<small>de carro</small></li>
+          <li><b>15 min</b>Aeroporto regional<small>de carro</small></li>
+        </ul>
+      </div>
+      <figure class="locpic" style="margin:0"><img src="https://assets.mixkit.co/videos/41541/41541-thumb-720-0.jpg" alt="Vista aérea da orla com torres residenciais" loading="lazy"><span>Orla · imagem ilustrativa</span></figure>
+    </div>
+  </section>
+
+  <section id="visita" class="sec" style="padding-top:0">
+    <div class="wide visit">
+      <img src="https://images.unsplash.com/photo-1774423864869-702b21c2490a?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy">
+      <div>
+        <span class="k" style="color:var(--gold)">Decorado aberto</span>
+        <h2 class="h2 serif">Agende sua <em>visita privada.</em></h2>
+        <p class="lead">Um consultor te recebe no decorado com café, vista e todas as condições de pagamento.</p>
+      </div>
+      <form class="fields" data-whatsapp="Olá! Quero agendar uma visita ao decorado do Solar Atlântico.">
+        <label class="full">Seu nome<input name="nome" data-label="Nome" required autocomplete="name" placeholder="Como podemos te chamar?"></label>
+        <label>Dia<input type="date" name="dia" data-label="Dia" required></label>
+        <label>Horário<select name="horario" data-label="Horário" required><option value="">Escolha</option><option>Manhã (9h às 12h)</option><option>Tarde (13h às 17h)</option><option>Noite (18h às 20h)</option></select></label>
+        <label class="full">Planta de interesse<select name="planta" data-label="Planta" id="formPlan"><option>Garden · 220 m²</option><option selected>Tipo · 280 m²</option><option>Cobertura · 520 m²</option></select></label>
+        <button class="btn btn-gold full" type="submit">Enviar pedido de visita</button>
+        <p class="note full">O pedido abre no WhatsApp com tudo preenchido.</p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© Solar Atlântico · Empresa fictícia, modelo de demonstração.</span><span>Imagens ilustrativas. Memorial de incorporação fictício.</span></div></footer>
+<script src="../assets/base.js" defer></script>
+<script>
+(function(){
+  var U=function(i,w){return "https://images.unsplash.com/photo-"+i+"?auto=format&fit=crop&w="+(w||1800)+"&q=75"};
+  // Plantas
+  var plans=[["Garden","220 m²","Térreo",U("1713832139688-79676097edde"),"R$ 3,8 mi","Living do apartamento Garden com janelas amplas"],["Tipo","280 m²","5º ao 30º",U("1680416124510-5eae1beca412"),"R$ 4,9 mi","Living integrado à cozinha do apartamento Tipo"],["Cobertura","520 m²","31º e 32º",U("1758448511322-8bfc73daf606"),"R$ 11,5 mi","Living iluminado da cobertura duplex"]];
+  plans.forEach(function(p){new Image().src=p[3]});
+  var pi=document.getElementById("planImg");
+  document.getElementById("planTabs").addEventListener("tabchange",function(e){
+    var p=plans[e.detail];
+    pi.style.opacity=0;setTimeout(function(){pi.src=p[3];pi.alt=p[5];pi.style.opacity=1},250);
+    document.getElementById("planName").textContent=p[0];document.getElementById("fArea").textContent=p[1];
+    document.getElementById("fFloor").textContent=p[2];document.getElementById("price").textContent=p[4];
+    document.getElementById("formPlan").selectedIndex=e.detail;
+  });
+
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Galeria horizontal presa (desktop)
+  var hs=document.getElementById("lazer"),ht=document.getElementById("htrack"),desk=matchMedia("(min-width: 961px)");
+  // Chegada à torre
+  var ap=document.getElementById("approach"),scs=[].slice.call(ap.querySelectorAll(".sc")),idx=[].slice.call(document.querySelectorAll("#idx button"));
+  var data=[
+    {k:"Residencial Solar Atlântico",t:'Viver no alto, <em>com o mar inteiro</em> à frente.',c:[["32","andares"],["280 m²","privativos"]]},
+    {k:"02 · A fachada",t:'Curvas que <em>seguem o vento.</em>',c:[["3°","de giro por andar"],["100%","varandas curvas"]]},
+    {k:"03 · A varanda",t:'Quarenta e dois metros <em>de horizonte.</em>',c:[["42 m²","varanda gourmet"],["Vidro","guarda-corpo incolor"]]},
+    {k:"04 · O living",t:'Luz do <em>chão ao teto.</em>',c:[["3,10 m","pé-direito"],["180°","vista do mar"]]},
+    {k:"05 · O pôr do sol",t:'Todo fim de tarde <em>é seu.</em>',c:[["18h12","pôr do sol em dezembro"],["Oeste","living voltado ao mar"]]}
+  ];
+  var cur=0,tt=document.getElementById("tt"),tk=document.getElementById("tk"),chips=document.getElementById("chips").children,prog=document.getElementById("prog"),hint=document.getElementById("hint");
+  var nextImg=document.getElementById("nextImg"),nextTxt=document.getElementById("nextTxt"),names=["A torre","A fachada","A varanda","O living","O pôr do sol"];
+  if(reduce){document.documentElement.classList.add("no-motion");return}
+  function setScene(i){
+    if(i===cur)return;cur=i;
+    scs.forEach(function(s,j){s.classList.toggle("on",j===i)});
+    idx.forEach(function(b,j){b.setAttribute("aria-current",String(j===i))});
+    tt.classList.add("swap");[].forEach.call(chips,function(c){c.classList.add("swap")});
+    setTimeout(function(){
+      tt.innerHTML=data[i].t;tk.textContent=data[i].k;
+      [].forEach.call(chips,function(c,j){c.querySelector("b").textContent=data[i].c[j][0];c.querySelector("span").textContent=data[i].c[j][1];c.classList.remove("swap")});
+      tt.classList.remove("swap");
+    },300);
+    var n=scs[i+1];
+    if(n){var im=n.querySelector("img");nextImg.src=im.src.replace("w=2000","w=300");nextTxt.textContent=names[i+1];document.getElementById("next").style.visibility="visible"}
+    else document.getElementById("next").style.visibility="hidden";
+  }
+  idx.forEach(function(b,j){b.addEventListener("click",function(){
+    var total=ap.offsetHeight-innerHeight;scrollTo({top:ap.offsetTop+total*(j+.5)/scs.length,behavior:"smooth"});
+  })});
+  var ticking=false;
+  function update(){
+    var r=ap.getBoundingClientRect(),total=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/total));
+    var f=p*scs.length,i=Math.min(scs.length-1,Math.floor(f)),local=Math.min(1,f-i);
+    setScene(i);
+    var s=scs[i],z=s.dataset.z.split(",").map(Number),m=s.firstElementChild;
+    m.style.setProperty("--z",(z[0]+(z[1]-z[0])*local).toFixed(4));m.style.setProperty("--o",s.dataset.o);
+    prog.style.setProperty("--p",p.toFixed(4));
+    hint.style.opacity=p>0.02?0:1;
+  }
+  function updAll(){update();
+    if(desk.matches){var hr=hs.getBoundingClientRect(),ht2=hr.height-innerHeight,hp=Math.min(1,Math.max(0,-hr.top/ht2));
+      ht.style.transform="translate3d("+(-(Math.max(0,ht.scrollWidth-innerWidth+80))*hp).toFixed(1)+"px,0,0)";}else ht.style.transform="";}
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;updAll()})}}
+  updAll();addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
+})();
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import { LEGAL_UPDATED_AT, legalEntity as e, pending, type LegalDocument } from "./shared";
+import { entityDetails, LEGAL_UPDATED_AT, legalEntity as e, type LegalDocument } from "./shared";
 
 export const termsOfUse: LegalDocument = {
   title: "Termos de Uso",
@@ -10,7 +10,7 @@ export const termsOfUse: LegalDocument = {
       id: "sobre",
       title: "Sobre o site",
       paragraphs: [
-        `Este site é mantido pela ${e.tradeName} (${pending(e.legalName, "razão social")}, CNPJ ${pending(e.cnpj, "CNPJ")}) e tem caráter exclusivamente informativo, apresentando nossos serviços, projetos e formas de contato.`,
+        `Este site é mantido pela ${e.tradeName}${entityDetails()} e tem caráter exclusivamente informativo, apresentando nossos serviços, projetos e formas de contato.`,
       ],
     },
     {
@@ -64,7 +64,11 @@ export const termsOfUse: LegalDocument = {
       id: "foro",
       title: "Legislação e foro",
       paragraphs: [
-        `Estes termos são regidos pelas leis brasileiras. Fica eleito o foro da comarca de ${pending(e.jurisdiction, "cidade/UF")}, ressalvado o direito do consumidor de ajuizar ações em seu domicílio.`,
+        `Estes termos são regidos pelas leis brasileiras. ${
+          e.jurisdiction
+            ? `Fica eleito o foro da comarca de ${e.jurisdiction}, ressalvado o direito do consumidor de ajuizar ações em seu domicílio.`
+            : "O foro é o definido pela lei, e o consumidor pode ajuizar ações em seu domicílio."
+        }`,
       ],
     },
   ],

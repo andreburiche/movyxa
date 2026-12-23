@@ -1,4 +1,4 @@
-import { Brain, Building2, ClipboardList, FileText, Scale, FolderKanban, Landmark, LayoutDashboard, Network, ServerCog, type LucideIcon } from "lucide-react";
+import { Brain, Dumbbell, Building2, ClipboardList, FileText, Scale, FolderKanban, Landmark, LayoutDashboard, Network, ServerCog, type LucideIcon } from "lucide-react";
 
 export type ProjectMockupVariant = "dashboard" | "services" | "cases" | "transparency";
 
@@ -14,16 +14,39 @@ export interface Project {
   href?: string;
 }
 
+/** Modelo de demonstração do portal para câmaras (página estática em public/modelos). */
+const camaraDemo = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/modelos/camara-municipal/index.html`;
+
 export const projects: Project[] = [
   {
-    slug: "psiconecta",
-    name: "Psiconecta",
+    slug: "psicovita",
+    name: "PsicoVita",
     category: "Saúde mental",
-    description: "Gestão completa para profissionais e serviços de psicologia.",
+    description: "Plataforma que conecta clínicas e profissionais de psicologia, com agenda e gestão completa.",
     icon: Brain,
-    accent: "#84cc16",
+    accent: "#c8f031",
     mockup: "dashboard",
-    href: "https://psiconecta.108.174.149.198.sslip.io/",
+    href: "https://psicovita.online/",
+  },
+  {
+    slug: "lottafit",
+    name: "lottaFit",
+    category: "Academia e bem-estar",
+    description: "Site da academia com planos, aulas e vitrine de parceiros como a Noxfit.",
+    icon: Dumbbell,
+    accent: "#8be03c",
+    mockup: "cases",
+    href: "https://www.lottafit.com.br/",
+  },
+  {
+    slug: "portal-camaras",
+    name: "Portal para Câmaras Municipais",
+    category: "Setor público, com demonstração",
+    description: "Sessões ao vivo, painel de votação, leis com busca e transparência no padrão do TCE. Abra o modelo de exemplo.",
+    icon: Landmark,
+    accent: "#8be03c",
+    mockup: "transparency",
+    href: camaraDemo,
   },
   {
     slug: "carta-de-servicos",
@@ -31,8 +54,9 @@ export const projects: Project[] = [
     category: "Setor público",
     description: "Todos os serviços do órgão em um só lugar, com requisitos, prazos e canais de atendimento.",
     icon: FileText,
-    accent: "#f59e0b",
+    accent: "#8be03c",
     mockup: "services",
+    href: `${camaraDemo}#carta`,
   },
   {
     slug: "portal-institucional",
@@ -40,7 +64,7 @@ export const projects: Project[] = [
     category: "Presença digital",
     description: "Site oficial com notícias, agenda e informações da instituição, fácil de atualizar.",
     icon: Building2,
-    accent: "#c8f031",
+    accent: "#2fc35a",
     mockup: "cases",
   },
   {
@@ -49,7 +73,7 @@ export const projects: Project[] = [
     category: "Comunicação interna",
     description: "Comunicados, documentos e ferramentas da equipe reunidos em um ambiente seguro.",
     icon: Network,
-    accent: "#22d3ee",
+    accent: "#c8f031",
     mockup: "services",
   },
   {
@@ -58,7 +82,7 @@ export const projects: Project[] = [
     category: "Gestão",
     description: "Controle de cadastros, processos e indicadores em um painel feito para a sua rotina.",
     icon: LayoutDashboard,
-    accent: "#1fb54a",
+    accent: "#8be03c",
     mockup: "dashboard",
   },
   {
@@ -67,7 +91,7 @@ export const projects: Project[] = [
     category: "Produtividade",
     description: "Tarefas, prazos, responsáveis e andamento de cada projeto visíveis para toda a equipe.",
     icon: FolderKanban,
-    accent: "#a3e635",
+    accent: "#2fc35a",
     mockup: "cases",
   },
   {
@@ -76,7 +100,7 @@ export const projects: Project[] = [
     category: "Tecnologia",
     description: "Monitoramento, chamados e manutenção dos sistemas da organização em um só painel.",
     icon: ServerCog,
-    accent: "#34d399",
+    accent: "#c8f031",
     mockup: "dashboard",
   },
   {
@@ -85,7 +109,7 @@ export const projects: Project[] = [
     category: "Setor público",
     description: "Informações públicas organizadas de forma clara e acessível.",
     icon: Landmark,
-    accent: "#2fd05a",
+    accent: "#8be03c",
     mockup: "transparency",
   },
   {
@@ -94,7 +118,7 @@ export const projects: Project[] = [
     category: "Setor público",
     description: "Leis, decretos e portarias publicados com busca por número, tema e data, sempre atualizados.",
     icon: Scale,
-    accent: "#facc15",
+    accent: "#2fc35a",
     mockup: "services",
   },
   {
@@ -103,7 +127,7 @@ export const projects: Project[] = [
     category: "Atendimento",
     description: "Pedidos, inscrições e pesquisas on-line com etapas, anexos e acompanhamento do andamento.",
     icon: ClipboardList,
-    accent: "#4ade80",
+    accent: "#c8f031",
     mockup: "cases",
   },
 ];

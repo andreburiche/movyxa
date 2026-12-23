@@ -21,7 +21,7 @@ export function LegalToc({ sections }: { sections: TocItem[] }) {
       aria-label="Nesta página"
       className="rounded-2xl border border-border bg-surface p-4 shadow-card lg:sticky lg:top-28 lg:self-start lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
     >
-      <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase max-lg:[.js_&]:hidden">
+      <p className="text-sm font-semibold text-primary max-lg:[.js_&]:hidden">
         Nesta página
       </p>
       <button
@@ -32,7 +32,7 @@ export function LegalToc({ sections }: { sections: TocItem[] }) {
         className="hidden min-h-11 w-full items-center justify-between gap-3 text-left max-lg:[.js_&]:flex"
       >
         <span className="min-w-0">
-          <span className="block text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+          <span className="block text-sm font-semibold text-primary">
             Nesta página
           </span>
           {activeTitle && (

@@ -6,6 +6,7 @@ import {
   Coffee,
   Gift,
   Hammer,
+  Landmark,
   LayoutDashboard,
   PawPrint,
   Sailboat,
@@ -32,17 +33,20 @@ const base = "https://movyxa-modelos.vercel.app";
  * Modelos premium (vídeo em tela cheia, animações). Fonte: pasta _modelos-premium/ (site estático).
  * Troque a URL abaixo se o projeto na Vercel tiver outro endereço.
  */
-export const PREMIUM_MODELS_URL = "https://movyxa-premium.vercel.app";
+export const PREMIUM_MODELS_URL = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/modelos`;
 const premium = PREMIUM_MODELS_URL;
+/** Os modelos premium são páginas estáticas do próprio portal (public/modelos/<nome>/index.html). */
+const page = (slug: string) => `${premium}/${slug}/index.html`;
 const thumb = (id: number) => `https://assets.mixkit.co/videos/${id}/${id}-thumb-720-0.jpg`;
 
 export const siteModels: SiteModel[] = [
-  { segment: "Imobiliárias e incorporadoras", name: "Residencial Solar Atlântico", feature: "Plantas e visita agendada", href: `${premium}/solar-atlantico`, image: thumb(49845), icon: Building2 },
-  { segment: "Hotéis e pousadas", name: "Varanda do Mar Hotel", feature: "Consulta de datas", href: `${premium}/varanda-hotel`, image: thumb(44500), icon: BedDouble },
-  { segment: "Cafeterias", name: "Coado Café", feature: "Cardápio com pedido", href: `${premium}/coado-cafe`, image: thumb(816), icon: Coffee },
-  { segment: "Turismo e passeios", name: "Maré Charter", feature: "Reserva de data", href: `${premium}/mare-charter`, image: thumb(27539), icon: Sailboat },
-  { segment: "Marcas e produtos", name: "Ventura E-Bikes", feature: "Configurador de produto", href: `${premium}/ventura`, image: thumb(40875), icon: Bike },
-  { segment: "Software e SaaS", name: "Órbita", feature: "Planos e teste grátis", href: `${premium}/orbita`, image: thumb(30), icon: LayoutDashboard },
+  { segment: "Câmaras municipais", name: "Câmara de Porto Esmeralda", feature: "Transparência e Carta de Serviços", href: page("camara-municipal"), image: thumb(2621), icon: Landmark },
+  { segment: "Imobiliárias e incorporadoras", name: "Residencial Solar Atlântico", feature: "Plantas e visita agendada", href: page("solar-atlantico"), image: thumb(49845), icon: Building2 },
+  { segment: "Hotéis e pousadas", name: "Varanda do Mar Hotel", feature: "Consulta de datas", href: page("varanda-hotel"), image: thumb(44500), icon: BedDouble },
+  { segment: "Cafeterias", name: "Coado Café", feature: "Cardápio com pedido", href: page("coado-cafe"), image: thumb(816), icon: Coffee },
+  { segment: "Turismo e passeios", name: "Maré Charter", feature: "Reserva de data", href: page("mare-charter"), image: thumb(27539), icon: Sailboat },
+  { segment: "Marcas e produtos", name: "Ventura E-Bikes", feature: "Configurador de produto", href: page("ventura"), image: thumb(40875), icon: Bike },
+  { segment: "Software e SaaS", name: "Órbita", feature: "Planos e teste grátis", href: page("orbita"), image: thumb(30), icon: LayoutDashboard },
   { segment: "Barbearias e salões", name: "Barbearia Navalha de Ouro", feature: "Agendamento online", href: `${base}/barbearia`, image: `${base}/barbearia-0.jpg`, icon: Scissors },
   { segment: "Restaurantes e lanchonetes", name: "Sabor da Praça Lanches", feature: "Cardápio com pedido", href: `${base}/lanchonete`, image: `${base}/lanchonete-0.jpg`, icon: UtensilsCrossed },
   { segment: "Oficinas e autopeças", name: "Auto Center Rota 106", feature: "Orçamento online", href: `${base}/oficina`, image: `${base}/oficina-0.jpg`, icon: Car },

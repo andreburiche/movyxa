@@ -28,7 +28,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <p className="mt-3 text-sm leading-relaxed text-text-inverse-muted">{description}</p>
 
       <div
-        className="relative mt-5 flex-1 rounded-2xl px-3 pt-4 pb-6 transition-transform duration-500 group-hover:scale-[1.02]"
+        className="relative mt-5 hidden flex-1 rounded-2xl px-3 pt-4 pb-6 transition-transform duration-300 ease-out group-hover:scale-[1.02] sm:block"
         style={{ background: `radial-gradient(120% 90% at 50% 0%, ${accent}40, transparent 70%)` }}
       >
         <div className="w-[88%]">

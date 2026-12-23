@@ -12,6 +12,10 @@ export interface NavItem {
   external?: boolean;
 }
 
+/** Link do WhatsApp da MOVYXA com uma mensagem pronta. */
+export const whatsappLink = (message: string) =>
+  `https://wa.me/5521968880839?text=${encodeURIComponent(message)}`;
+
 export const siteConfig = {
   name: "MOVYXA",
   tagline: "Gestão que move",
@@ -42,10 +46,10 @@ export const socialLinks: SocialLink[] = [
 export const mainNav: NavItem[] = [
   { label: "Início", href: "/#inicio" },
   { label: "Soluções", href: "/#solucoes" },
-  { label: "Sobre", href: "/#sobre" },
   { label: "Projetos", href: "/#projetos" },
-  { label: "Processo", href: "/#processo" },
   { label: "Modelos", href: "/#modelos" },
+  { label: "Sobre", href: "/#sobre" },
+  { label: "Processo", href: "/#processo" },
   { label: "Contato", href: "/#contato" },
 ];
 

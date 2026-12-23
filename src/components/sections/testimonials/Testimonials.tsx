@@ -32,7 +32,6 @@ export function Testimonials() {
         <SectionHeading
           id="depoimentos-title"
           tone="dark"
-          eyebrow="Quem confia na MOVYXA"
           align="split"
           title={
             <>
@@ -44,7 +43,7 @@ export function Testimonials() {
 
         <ul className="mt-12 grid gap-5 md:grid-cols-3">
           {items.map(({ quote, name, role, isExample }, index) => (
-            <li key={`${name}-${index}`} data-reveal="blur" style={revealDelay(index * 120)}>
+            <li key={`${name}-${index}`} data-reveal style={revealDelay(index * 120)}>
               <figure
                 data-spotlight
                 className="card-tech-dark spotlight relative flex h-full flex-col p-6 xl:p-7"

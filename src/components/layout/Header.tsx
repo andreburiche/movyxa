@@ -31,7 +31,7 @@ export function Header() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300",
         isScrolled
-          ? "border-white/10 bg-surface-darker/80 backdrop-blur-xl"
+          ? "border-white/10 bg-surface-darker/85 backdrop-blur-xl"
           : "border-transparent bg-transparent",
       )}
     >
@@ -50,8 +50,8 @@ export function Header() {
                     href={item.href}
                     aria-current={isActive ? "location" : undefined}
                     className={cn(
-                      "relative inline-flex px-2.5 py-2 text-sm font-medium transition-colors hover:text-white xl:px-3.5",
-                      "after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-brand-gradient after:transition-transform after:duration-300 xl:after:inset-x-3.5",
+                      "relative inline-flex px-2.5 py-2 text-sm font-medium transition-colors duration-150 hover:text-white xl:px-3.5",
+                      "after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-lime after:transition-transform after:duration-200 after:ease-[var(--ease-out)] xl:after:inset-x-3.5",
                       isActive ? "text-white after:scale-x-100" : "text-text-inverse-muted",
                     )}
                   >
@@ -65,7 +65,7 @@ export function Header() {
 
         <div className="flex shrink-0 items-center gap-3">
           <div className="hidden sm:block">
-            <ButtonLink href="/#contato" size="md" withArrow>
+            <ButtonLink href="/#contato" size="md">
               Solicitar orçamento
             </ButtonLink>
           </div>

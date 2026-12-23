@@ -15,6 +15,16 @@ export function SmartLink({ href, children, ...props }: SmartLinkProps) {
     );
   }
 
+  // Páginas estáticas em /public (ex.: modelos de site): link comum, sem o roteador do Next, em nova aba.
+  if (/\.html(#|$)/.test(href)) {
+    return (
+      <a href={href} target="_blank" rel="noopener" {...props}>
+        {children}
+        <span className="sr-only"> (abre em nova aba)</span>
+      </a>
+    );
+  }
+
   if (href.startsWith("#")) {
     return (
       <a href={href} {...props}>

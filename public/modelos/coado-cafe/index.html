@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coado · Torrefação e café de especialidade</title>
+<meta name="description" content="Modelo de site MOVYXA para cafeterias: ritual do café contado pela rolagem, cafés da semana, cardápio, clube de assinatura e pedido pelo WhatsApp.">
+<meta name="theme-color" content="#eeebe6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<script>document.documentElement.className+=" js"</script>
+<style>
+:root{--paper:#eeebe6;--paper2:#f6f4f0;--ink:#1d1611;--ink2:#3a2c22;--muted:#7a6d62;--terra:#b5643a;--line:rgb(29 22 17/.12);--ease:cubic-bezier(.22,1,.36,1)}
+body{font-family:"Inter Tight",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:16px}
+.fr{font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.035em;font-variation-settings:"opsz" 144}
+.fr em{font-style:italic;font-weight:300;color:var(--terra)}
+.eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:500}
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:60;transition:background .4s,box-shadow .4s}
+.hd.is-scrolled{background:rgb(238 235 230/.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:1rem}
+.logo{font-family:Fraunces,serif;font-size:1.65rem;font-weight:400;letter-spacing:-.05em;text-decoration:none}
+.logo span{color:var(--terra)}
+.nav{display:flex;gap:2.2rem;font-size:.92rem}.nav a{text-decoration:none;color:var(--ink2)}.nav a:hover{color:var(--terra)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.75rem 1.35rem;border-radius:999px;background:var(--ink);color:var(--paper2);text-decoration:none;font-weight:500;font-size:.92rem;border:0;cursor:pointer;transition:transform .35s var(--ease),background .3s}
+.btn:hover{transform:translateY(-2px);background:var(--ink2)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper2)}
+.btn .count{min-width:22px;height:22px;border-radius:999px;background:var(--terra);color:#fff;font-size:.75rem;display:inline-grid;place-items:center;padding:0 .35rem}
+.menu-btn{display:none;background:none;border:0;box-shadow:inset 0 0 0 1px var(--ink);border-radius:999px;min-height:44px;padding:0 1.1rem;font-weight:500}
+@media (max-width:860px){.nav{display:none}.hd .btn.order-top{display:none}.menu-btn{display:block}
+ .nav.is-open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--paper2);padding:.5rem 1.25rem 1.4rem;gap:0;font-family:Fraunces,serif;font-size:1.7rem;font-weight:300;box-shadow:0 1px 0 var(--line)}
+ .nav.is-open a{padding:.7rem 0}}
+/* ritual (hero preso à rolagem) */
+.ritual{position:relative;height:640vh;background:var(--paper)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.frame{position:relative;width:min(56vw,940px);aspect-ratio:16/10;border-radius:32px;overflow:hidden;background:#2a1d15;box-shadow:0 60px 120px -60px rgb(29 22 17/.55);transform:scale(var(--s,1));transition:transform .2s linear;will-change:transform}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease)}
+.scene.on{opacity:1}
+.scene video,.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scene::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgb(20 14 10/.35))}
+.copy{position:absolute;z-index:3;width:min(320px,calc((100vw - min(56vw,940px))/2 - 4.5rem));top:50%;transform:translateY(-50%)}
+.copy.l{left:max(2rem,calc((100vw - 1400px)/2 + 2rem))}.copy.r{right:max(2rem,calc((100vw - 1400px)/2 + 2rem))}
+.step{position:absolute;inset:auto 0 auto 0;top:50%;transform:translateY(calc(-50% + 24px));opacity:0;transition:opacity .7s var(--ease),transform .9s var(--ease);pointer-events:none}
+.step.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.step .n{font-family:Fraunces,serif;font-style:italic;font-weight:300;font-size:1.05rem;color:var(--terra)}
+.step h2{font-size:clamp(1.9rem,2.6vw,2.7rem);line-height:1.02;margin:.6rem 0 .8rem}
+.step p{margin:0;color:var(--muted);line-height:1.65;font-size:.98rem}
+.intro{position:absolute;z-index:4;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;transition:opacity .6s var(--ease)}
+.intro h1{font-size:clamp(3rem,5.6vw,6.2rem);line-height:.9;margin:0;color:#fff;text-shadow:0 10px 50px rgb(0 0 0/.35)}
+.intro p{color:rgb(255 255 255/.86);margin:1.2rem auto 0;max-width:36ch;line-height:1.6;text-shadow:0 2px 20px rgb(0 0 0/.4)}
+.intro .hint{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.6rem;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#fff}
+.intro .hint i{width:1px;height:34px;background:rgb(255 255 255/.7);animation:drip 1.8s var(--ease) infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.rail{position:absolute;z-index:3;left:50%;bottom:clamp(1rem,3vh,2rem);transform:translateX(-50%);display:flex;gap:.5rem;align-items:center}
+.rail span{width:28px;height:3px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
+.rail span b{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(var(--p,0))}
+/* celular: vídeo em cima, texto embaixo */
+@media (max-width:1199px){
+ .rail{display:none}
+ .intro h1{font-size:clamp(2.5rem,11vw,4.4rem)}
+ .intro p{font-size:.92rem;max-width:30ch;margin-top:.8rem}
+ .intro .hint{display:none}
+ .stage{place-items:start center;padding-top:84px}
+ .frame{width:min(calc(100% - 2.5rem),720px);aspect-ratio:4/5;max-height:58svh;border-radius:26px}
+ .copy{max-width:720px;margin-inline:auto}
+ .copy{width:auto;left:1.25rem!important;right:1.25rem!important;top:auto;bottom:4.2rem;transform:none;height:11.5rem}
+ .copy.l,.copy.r{left:1.25rem;right:1.25rem}
+ .step{top:0;transform:translateY(18px)}.step.on{transform:none}
+ .step h2{font-size:1.85rem}
+ .intro{place-items:end center;padding:0 1rem 2rem}
+}
+/* sem JS ou com movimento reduzido: tudo visível em sequência */
+html:not(.js) .ritual,.no-motion .ritual{height:auto}
+html:not(.js) .stage,.no-motion .stage{position:relative;height:auto;padding:7rem 0 3rem;display:block}
+html:not(.js) .scene:first-child,.no-motion .scene:first-child{opacity:1}
+html:not(.js) .copy,.no-motion .copy{position:static;width:auto;transform:none;height:auto;margin:2rem auto 0;max-width:1200px;padding:0 1.25rem}
+html:not(.js) .step,.no-motion .step{position:static;opacity:1;transform:none;margin-bottom:2rem}
+html:not(.js) .frame,.no-motion .frame{margin:0 auto}
+html:not(.js) .rail,.no-motion .rail,html:not(.js) .copy.r,.no-motion .copy.r{display:none}
+/* seções */
+section{scroll-margin-top:80px}
+.sec{padding:clamp(5rem,11vw,9rem) 0}
+.h2{font-size:clamp(2.5rem,6vw,5rem);line-height:.98;margin:.9rem 0 1rem}
+.lead{color:var(--muted);line-height:1.7;max-width:48ch;font-size:1.05rem}
+.head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+/* cafés da semana */
+.bags{display:grid;gap:1.2rem}
+@media (min-width:860px){.bags{grid-template-columns:repeat(3,1fr)}}
+.bag{background:var(--paper2);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.bag:hover{transform:translateY(-6px);box-shadow:0 40px 70px -40px rgb(29 22 17/.35)}
+.bag figure{margin:0;aspect-ratio:4/5;overflow:hidden;position:relative;background:#e4ded6}
+.bag figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.bag:hover figure img{transform:scale(1.05)}
+.bag .roast{position:absolute;top:1rem;left:1rem;padding:.35rem .75rem;border-radius:999px;background:rgb(246 244 240/.9);font-size:.75rem}
+.bag .label{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);text-align:center;font-family:Fraunces,serif;color:var(--ink2);pointer-events:none;mix-blend-mode:multiply}
+.bag .label b{display:block;font-weight:400;font-size:clamp(1.2rem,2vw,1.6rem);letter-spacing:-.04em}.bag .label small{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;font-family:"Inter Tight",sans-serif}
+.bag .in{padding:1.5rem;display:grid;gap:.6rem;flex:1}
+.bag h3{margin:0;font-family:Fraunces,serif;font-weight:400;font-size:1.65rem;letter-spacing:-.03em}
+.bag .origin{color:var(--muted);font-size:.9rem}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem}.tags span{font-size:.78rem;padding:.3rem .7rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+.buy{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:1rem;border-top:1px solid var(--line)}
+.buy b{font-family:Fraunces,serif;font-weight:400;font-size:1.5rem}.buy small{color:var(--muted);font-size:.8rem}
+.buy .btn{min-height:44px;padding:.6rem 1.1rem}
+/* cardápio */
+.dark{background:var(--ink);color:var(--paper)}
+.dark .lead,.dark .eyebrow{color:#a89a8d}
+.tabs{display:flex;gap:.4rem;margin:0 0 2rem;overflow-x:auto;scrollbar-width:none}
+.tabs button{min-height:44px;padding:0 1.2rem;border-radius:999px;border:0;box-shadow:inset 0 0 0 1px rgb(238 235 230/.2);background:transparent;color:#cfc4b8;cursor:pointer;white-space:nowrap;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--ink)}
+.menu{display:grid;gap:0 4rem}
+@media (min-width:860px){.menu{grid-template-columns:1fr 1fr}}
+.item{display:grid;grid-template-columns:1fr auto;gap:.15rem 1rem;padding:1.2rem 0;border-bottom:1px solid rgb(238 235 230/.12)}
+.item h3{margin:0;font-family:Fraunces,serif;font-weight:300;font-size:1.45rem;letter-spacing:-.02em}
+.item b{font-family:Fraunces,serif;font-weight:300;font-size:1.3rem}
+.item p{grid-column:1/-1;margin:0;color:#a89a8d;font-size:.9rem}
+.add{grid-column:1/-1;justify-self:start;margin-top:.35rem;background:none;border:0;padding:.3rem 0;color:#e09a6f;font-weight:500;cursor:pointer;font-size:.88rem}
+/* visite */
+.visit{display:grid;gap:1.2rem}
+@media (min-width:900px){.visit{grid-template-columns:1.25fr 1fr}}
+.photo{margin:0;border-radius:32px;overflow:hidden;min-height:420px;position:relative}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.info{background:var(--paper2);border-radius:32px;padding:clamp(1.6rem,4vw,2.8rem);display:flex;flex-direction:column}
+.open{display:inline-flex;gap:.5rem;align-items:center;font-size:.85rem;padding:.4rem .85rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);align-self:flex-start}
+.open i{width:8px;height:8px;border-radius:50%;background:#3d9a5b}
+.hours{list-style:none;padding:0;margin:1.6rem 0}
+.hours li{display:flex;justify-content:space-between;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.hours span{color:var(--muted)}
+/* clube */
+.club{border-radius:36px;background:var(--terra);color:#fff6ee;padding:clamp(2rem,6vw,4.5rem);display:grid;gap:2.5rem;position:relative;overflow:hidden;isolation:isolate}
+.club::before{content:"";position:absolute;right:-12%;top:-40%;width:60%;aspect-ratio:1;border-radius:50%;border:1px solid rgb(255 246 238/.25);z-index:-1}
+.club::after{content:"";position:absolute;right:-4%;top:-22%;width:40%;aspect-ratio:1;border-radius:50%;border:1px solid rgb(255 246 238/.2);z-index:-1}
+@media (min-width:900px){.club{grid-template-columns:1.1fr 1fr;align-items:center}}
+.club .h2 em{color:#ffd9bf}
+.club p{color:rgb(255 246 238/.85);line-height:1.7;max-width:42ch}
+.plans{display:grid;gap:.6rem}
+.plan{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.3rem;border-radius:20px;background:rgb(255 246 238/.1);box-shadow:inset 0 0 0 1px rgb(255 246 238/.22);cursor:pointer;transition:background .3s}
+.plan:has(input:checked){background:#fff6ee;color:var(--ink)}
+.plan input{accent-color:var(--ink);width:18px;height:18px}
+.plan b{font-family:Fraunces,serif;font-weight:400;font-size:1.35rem}
+.plan span{display:block;font-size:.85rem;opacity:.75}
+.club .btn{background:var(--ink);margin-top:.4rem}
+/* pedido */
+.order{display:grid;gap:2.5rem}
+@media (min-width:900px){.order{grid-template-columns:1fr 1fr;align-items:start}}
+form.f{display:grid;gap:.9rem;background:var(--paper2);border-radius:32px;padding:clamp(1.4rem,4vw,2.4rem)}
+.f label{display:grid;gap:.4rem;font-size:.85rem;color:var(--muted)}
+.f input,.f textarea{min-height:52px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1px var(--line);background:#fff;padding:.8rem 1rem;font-size:1rem;color:var(--ink)}
+.f textarea{min-height:120px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.seg label{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:50px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-weight:500;cursor:pointer;background:#fff}
+.seg input{min-height:0;accent-color:var(--ink)}
+.seg label:has(input:checked){box-shadow:inset 0 0 0 2px var(--ink)}
+footer{padding:3rem 0 6.5rem;font-size:.84rem;color:var(--muted)}
+footer .wrap{display:grid;gap:1.5rem;border-top:1px solid var(--line);padding-top:2rem}
+@media (min-width:760px){footer .wrap{grid-template-columns:1.5fr 1fr 1fr}}
+footer .logo{font-size:2.4rem;color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="hd" data-header><div class="wrap">
+  <a class="logo" href="#topo">coado<span>.</span></a>
+  <nav class="nav" id="menu" aria-label="Principal"><a href="#cafes">Cafés da semana</a><a href="#cardapio">Cardápio</a><a href="#clube">Clube</a><a href="#visite">Visite</a></nav>
+  <a class="btn order-top" href="#pedido">Pedido <span class="count" data-cart>0</span></a>
+  <button class="menu-btn" data-menu-toggle aria-controls="menu" aria-expanded="false">Menu</button>
+</div></header>
+
+<main id="topo">
+  <section class="ritual" data-cinema id="ritual" aria-label="Do grão à xícara">
+    <div class="stage">
+      <div class="frame" id="frame">
+        <div class="scene on"><video data-scene="https://assets.mixkit.co/videos/4982/4982-720.mp4" poster="https://assets.mixkit.co/videos/4982/4982-thumb-720-0.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video></div>
+        <div class="scene"><video data-scene="https://assets.mixkit.co/videos/4985/4985-720.mp4" poster="https://assets.mixkit.co/videos/4985/4985-thumb-720-0.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <div class="scene"><video data-scene="https://assets.mixkit.co/videos/4984/4984-720.mp4" poster="https://assets.mixkit.co/videos/4984/4984-thumb-720-0.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <div class="scene"><video data-scene="https://assets.mixkit.co/videos/816/816-720.mp4" poster="https://assets.mixkit.co/videos/816/816-thumb-720-0.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <div class="scene"><video data-scene="https://assets.mixkit.co/videos/236/236-720.mp4" poster="https://assets.mixkit.co/videos/236/236-thumb-720-0.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <div class="scene"><video data-scene="https://assets.mixkit.co/videos/41859/41859-720.mp4" poster="https://assets.mixkit.co/videos/41859/41859-thumb-720-0.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <div class="intro" id="intro">
+          <div>
+            <h1 class="fr">Do grão<br>à xícara, <em style="color:#f0b48c">sem pressa.</em></h1>
+            <p>Torrefação de bairro. Grãos de pequenos produtores, torrados toda segunda e coados na hora.</p>
+            <span class="hint"><i></i>Role para preparar</span>
+          </div>
+        </div>
+      </div>
+      <div class="copy l" id="copyL">
+        <article class="step" data-step="1"><span class="n">01 · Origem</span><h2 class="fr">Grão escolhido <em>a dedo.</em></h2><p>Só frutos maduros, colhidos à mão a 1.200 m de altitude, na Serra da Mantiqueira.</p></article>
+        <article class="step" data-step="3"><span class="n">03 · Dose</span><h2 class="fr">Dezoito gramas, <em>nem um a mais.</em></h2><p>Cada receita é pesada na balança. É assim que o café do dia sai igual toda vez.</p></article>
+        <article class="step" data-step="5"><span class="n">05 · Serviço</span><h2 class="fr">Direto <em>para a sua mesa.</em></h2><p>Na xícara de cerâmica feita por uma ceramista da cidade, ainda quente.</p></article>
+      </div>
+      <div class="copy r" id="copyR">
+        <article class="step" data-step="2"><span class="n">02 · Moagem</span><h2 class="fr">Moído <em>na hora.</em></h2><p>Moagem ajustada para cada método, segundos antes do preparo. O aroma fica na xícara.</p></article>
+        <article class="step" data-step="4"><span class="n">04 · Coado</span><h2 class="fr">Água a 92°, <em>em espiral.</em></h2><p>Três minutos e meio de paciência. Nenhum atalho, nenhuma cápsula.</p></article>
+        <article class="step" data-step="6"><span class="n">06 · Arte</span><h2 class="fr">E, se quiser, <em>leite vaporizado.</em></h2><p>Leite integral de fazenda vizinha, texturizado no ponto da arte.</p></article>
+      </div>
+      <div class="rail" aria-hidden="true"><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span><span><b></b></span></div>
+    </div>
+  </section>
+
+  <section id="cafes" class="sec">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">Torrados nesta segunda</span><h2 class="h2 fr">Três cafés, <em>uma semana.</em></h2></div>
+        <p class="lead">Pacotes de 250 g, em grão ou moídos para o seu método. Quando acabam, só na próxima torra.</p>
+      </div>
+      <div class="bags">
+        <article class="bag"><figure><img src="https://images.unsplash.com/photo-1651761483492-7d2e26dd3455?auto=format&fit=crop&w=900&q=75" alt="Pacote de café kraft" loading="lazy"><span class="roast">Torra clara</span><span class="label"><b>coado.</b><small>Boa Vista</small></span></figure>
+          <div class="in"><h3>Sítio Boa Vista</h3><div class="origin">Catuaí amarelo · Mantiqueira, MG</div><div class="tags"><span>mel</span><span>laranja</span><span>doce</span></div><div class="buy"><div><b>R$ 54</b> <small>250 g</small></div><button class="btn" data-add="Café Sítio Boa Vista 250 g">Adicionar</button></div></div></article>
+        <article class="bag"><figure><img src="https://images.unsplash.com/photo-1695245503558-5cdb37f49092?auto=format&fit=crop&w=900&q=75" alt="Pacote de café kraft em fundo bege" loading="lazy"><span class="roast">Torra média</span><span class="label"><b>coado.</b><small>Pedra Azul</small></span></figure>
+          <div class="in"><h3>Fazenda Pedra Azul</h3><div class="origin">Bourbon vermelho · Caparaó, ES</div><div class="tags"><span>chocolate</span><span>caramelo</span><span>castanhas</span></div><div class="buy"><div><b>R$ 49</b> <small>250 g</small></div><button class="btn" data-add="Café Fazenda Pedra Azul 250 g">Adicionar</button></div></div></article>
+        <article class="bag"><figure><img src="https://images.unsplash.com/photo-1712402832925-d41c446883d3?auto=format&fit=crop&w=900&q=75" alt="Pacote de café ao lado de um copo" loading="lazy"><span class="roast">Microlote</span><span class="label"><b>coado.</b><small>Três Pontas</small></span></figure>
+          <div class="in"><h3>Microlote Três Pontas</h3><div class="origin">Geisha · Sul de Minas, MG</div><div class="tags"><span>floral</span><span>jasmim</span><span>frutas vermelhas</span></div><div class="buy"><div><b>R$ 89</b> <small>250 g</small></div><button class="btn" data-add="Microlote Três Pontas 250 g">Adicionar</button></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cardapio" class="sec dark">
+    <div class="wrap">
+      <div class="head"><div><span class="eyebrow">No balcão</span><h2 class="h2 fr">Cardápio <em style="color:#e09a6f">curto, de propósito.</em></h2></div><p class="lead">Poucos itens, feitos com cuidado. Peça para retirar e pule a fila.</p></div>
+      <div class="tabs" role="tablist" aria-label="Categorias do cardápio">
+        <button role="tab" id="k1" aria-controls="c1" aria-selected="true">Coados</button>
+        <button role="tab" id="k2" aria-controls="c2" aria-selected="false" tabindex="-1">Espressos</button>
+        <button role="tab" id="k3" aria-controls="c3" aria-selected="false" tabindex="-1">Gelados</button>
+        <button role="tab" id="k4" aria-controls="c4" aria-selected="false" tabindex="-1">Para comer</button>
+      </div>
+      <div class="menu" role="tabpanel" id="c1" aria-labelledby="k1">
+        <div class="item"><h3>V60 do dia</h3><b>R$ 14</b><p>Grão da semana, notas de mel e laranja.</p><button class="add" data-add="V60 do dia">+ adicionar ao pedido</button></div>
+        <div class="item"><h3>Chemex para dois</h3><b>R$ 24</b><p>500 ml, ideal para dividir.</p><button class="add" data-add="Chemex para dois">+ adicionar ao pedido</button></div>
+        <div class="item"><h3>Prensa francesa</h3><b>R$ 15</b><p>Corpo encorpado, notas de chocolate.</p><button class="add" data-add="Prensa francesa">+ adicionar ao pedido</button></div>
+        <div class="item"><h3>Aeropress</h3><b>R$ 15</b><p>Limpo e doce, preparo invertido.</p><button class="add" data-add="Aeropress">+ adicionar ao pedido</button></div>
+      </div>
+      <div class="menu" role="tabpanel" id="c2" aria-labelledby="k2" hidden>
+        <div class="item"><h3>Espresso</h3><b>R$ 8</b><p>Blend da casa, 30 ml.</p><button class="add" data-add="Espresso">+ adicionar ao pedido</button></div>
+        <div class="item"><h3>Cappuccino</h3><b>R$ 14</b><p>Leite vaporizado e espuma sedosa.</p><button class="add" data-add="Cappuccino">+ adicionar ao pedido</button></div>
+        <div class="item"><h3>Flat white</h3><b>R$ 15</b><p>Dose dupla, pouca espuma.</p><button class="add" data-add="Flat white">+ adicionar ao pedido</button></div>
+        <div class="item"><h3>Mocha da casa</h3><b>R$ 17</b><p>Com chocolate 70% de Ilhéus.</p><button class="add" data-add="Mocha da casa">+ adicionar ao pedido</button></div>
+      </div>
+      <div class="menu" role="tabpanel" id="c3" aria-labelledby="k3" hidden>
+        <div class="item"><h3>Cold brew</h3><b>R$ 16</b><p>Extração a frio por 18 horas.</p><button class="add" data-add="Cold brew">+ adicionar ao pedido</button></div>
+        <div class="item"><h3>Espresso tônica</h3><b>R$ 18</b><p>Água tônica, laranja e dose dupla.</p><button class="add" data-add="Espresso tônica">+ adicionar ao pedido</button></div>
+      </div>
+      <div class="menu" role="tabpanel" id="c4" aria-labelledby="k4" hidden>
+        <div class="item"><h3>Pão na chapa</h3><b>R$ 12</b><p>Fermentação natural e manteiga de garrafa.</p><button class="add" data-add="Pão na chapa">+ adicionar ao pedido</button></div>
+        <div class="item"><h3>Bolo de fubá com goiabada</h3><b>R$ 13</b><p>Receita da vó, sai quentinho às 15h.</p><button class="add" data-add="Bolo de fubá">+ adicionar ao pedido</button></div>
+        <div class="item"><h3>Pão de queijo (6 un.)</h3><b>R$ 14</b><p>Queijo canastra meia cura.</p><button class="add" data-add="Pão de queijo">+ adicionar ao pedido</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visite" class="sec">
+    <div class="wrap visit">
+      <figure class="photo"><img src="https://images.unsplash.com/photo-1716737954480-41496faf9541?auto=format&fit=crop&w=1400&q=75" alt="Balcão claro de cafeteria com barista preparando café" loading="lazy"></figure>
+      <div class="info">
+        <span class="open"><i id="dot"></i><span id="openNow">Aberto agora · até 19h</span></span>
+        <h2 class="h2 fr" style="font-size:clamp(2.2rem,4.5vw,3.6rem)">Rua das Acácias, <em>128.</em></h2>
+        <p class="lead" style="margin:0">Endereço fictício · Centro. A torrefação fica no fundo da loja, pode espiar.</p>
+        <ul class="hours"><li>Segunda a sexta<span>7h às 19h</span></li><li>Sábado<span>8h às 18h</span></li><li>Domingo<span>8h às 13h</span></li></ul>
+        <a class="btn ghost" href="#pedido" style="align-self:flex-start">Pedir para retirar</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="clube" class="sec" style="padding-top:0">
+    <div class="wrap"><div class="club">
+      <div><span class="eyebrow" style="color:#ffd9bf">Clube Coado</span><h2 class="h2 fr">Café fresco <em>na sua porta.</em></h2><p>Receba o café da semana em casa, torrado no máximo 5 dias antes. Pause ou cancele quando quiser.</p></div>
+      <form class="plans" data-whatsapp="Olá! Quero assinar o Clube Coado.">
+        <label class="plan"><span><b>Quinzenal</b><span>250 g a cada 15 dias</span></span><span style="display:flex;align-items:center;gap:.8rem"><b>R$ 49</b><input type="radio" name="plano" value="Quinzenal · R$ 49" data-label="Plano" checked></span></label>
+        <label class="plan"><span><b>Semanal</b><span>250 g toda semana</span></span><span style="display:flex;align-items:center;gap:.8rem"><b>R$ 89</b><input type="radio" name="plano" value="Semanal · R$ 89/mês" data-label="Plano"></span></label>
+        <label class="plan"><span><b>Escritório</b><span>1 kg toda semana</span></span><span style="display:flex;align-items:center;gap:.8rem"><b>R$ 290</b><input type="radio" name="plano" value="Escritório · R$ 290/mês" data-label="Plano"></span></label>
+        <button class="btn" type="submit">Assinar pelo WhatsApp</button>
+      </form>
+    </div></div>
+  </section>
+
+  <section id="pedido" class="sec" style="padding-top:0">
+    <div class="wrap order">
+      <div><span class="eyebrow">Pedido</span><h2 class="h2 fr">Peça e <em>retire sem fila.</em></h2><p class="lead">Escolha os itens no cardápio ou nos cafés da semana. Seu pedido chega pronto no nosso WhatsApp e avisamos quando estiver no balcão.</p></div>
+      <form class="f" data-whatsapp="Olá! Quero fazer um pedido no Coado.">
+        <label>Seu pedido<textarea name="itens" id="itens" data-label="Itens" required placeholder="Toque em “Adicionar” nos itens acima ou escreva aqui"></textarea></label>
+        <div class="seg" role="radiogroup" aria-label="Forma de entrega"><label><input type="radio" name="tipo" value="Retirar na loja" data-label="Entrega" checked> Retirar</label><label><input type="radio" name="tipo" value="Delivery" data-label="Entrega"> Delivery</label></div>
+        <label>Nome<input name="nome" data-label="Nome" required autocomplete="name"></label>
+        <button class="btn" type="submit">Enviar pedido pelo WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><div><span class="logo">coado<span>.</span></span><p>Torrefação e café de especialidade.<br>Cafeteria fictícia, modelo de demonstração.</p></div><div>Rua das Acácias, 128<br>Centro</div><div>Preços ilustrativos.<br>Fotos e vídeos de bancos de imagem.</div></div></footer>
+<script src="../assets/base.js" defer></script>
+<script>
+(function(){
+  // Pedido: botões "adicionar"
+  var ta=document.getElementById("itens"),n=0;
+  document.querySelectorAll("[data-add]").forEach(function(b){
+    var txt=b.textContent;
+    b.addEventListener("click",function(){
+      ta.value=(ta.value?ta.value.replace(/\s+$/,"")+"\n":"")+"1x "+b.dataset.add;
+      n++;document.querySelectorAll("[data-cart]").forEach(function(c){c.textContent=n});
+      b.textContent="✓ Adicionado";setTimeout(function(){b.textContent=txt},1400);
+    });
+  });
+  // Aberto agora
+  var h=new Date().getHours(),d=new Date().getDay(),close=d===0?13:d===6?18:19,open=d===0||d===6?8:7,on=h>=open&&h<close;
+  document.getElementById("openNow").textContent=on?"Aberto agora · até "+close+"h":"Fechado agora · abre às "+open+"h";
+  if(!on)document.getElementById("dot").style.background="#b5643a";
+
+  // Ritual preso à rolagem
+  var sec=document.getElementById("ritual");
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var scenes=[].slice.call(sec.querySelectorAll(".scene")),steps=[].slice.call(sec.querySelectorAll(".step"));
+  var bars=[].slice.call(sec.querySelectorAll(".rail b")),intro=document.getElementById("intro"),frame=document.getElementById("frame");
+  if(reduce){document.documentElement.classList.add("no-motion");return}
+  var cur=-1,ticking=false;
+  function load(i){var v=scenes[i]&&scenes[i].querySelector("video");if(v&&!v.src){v.src=v.dataset.scene;v.preload="auto"}return v}
+  function show(i){
+    if(i===cur)return;cur=i;
+    scenes.forEach(function(s,j){
+      s.classList.toggle("on",j===i);
+      var v=s.querySelector("video");
+      if(j===i){load(j);var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(v&&v.src)v.pause();
+    });
+    load(i+1);
+    steps.forEach(function(st){st.classList.toggle("on",+st.dataset.step===i+1&&!introOn)});
+  }
+  var introOn=true;
+  function update(){
+    ticking=false;
+    var r=sec.getBoundingClientRect(),total=r.height-innerHeight,p=Math.min(1,Math.max(0,-r.top/total));
+    var intoP=p/0.08; // primeiros 8%: título de abertura
+    var wasIntro=introOn;introOn=p<0.06;
+    intro.style.opacity=String(Math.max(0,1-intoP));
+    var rest=Math.max(0,(p-0.06)/0.94),i=Math.min(scenes.length-1,Math.floor(rest*scenes.length));
+    if(wasIntro!==introOn)cur=-1;
+    show(i);
+    var local=rest*scenes.length-i;
+    frame.style.setProperty("--s",(1.035-0.035*Math.min(1,local*1.4)).toFixed(4));
+    bars.forEach(function(b,j){b.parentNode.style.setProperty("--p",j<i?1:j>i?0:local.toFixed(3));b.style.transform="scaleX("+(j<i?1:j>i?0:local.toFixed(3))+")"});
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
+  load(0);update();
+  addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
+})();
+</script>
+</body>
+</html>

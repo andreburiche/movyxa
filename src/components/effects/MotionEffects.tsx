@@ -104,7 +104,7 @@ export function MotionEffects() {
   return (
     <div
       aria-hidden="true"
-      className="scroll-progress bg-brand-gradient pointer-events-none fixed inset-x-0 top-0 z-[70] h-[3px]"
+      className="scroll-progress pointer-events-none fixed inset-x-0 top-0 z-[70] h-0.5 bg-lime"
     />
   );
 }

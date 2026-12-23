@@ -1,6 +1,8 @@
-import { LEGAL_UPDATED_AT, legalEntity as e, pending, type LegalDocument } from "./shared";
+import { siteConfig } from "@/data/site";
+import { entityDetails, LEGAL_UPDATED_AT, legalEntity as e, type LegalDocument } from "./shared";
 
-const controller = `${pending(e.legalName, "razão social")}, inscrita no CNPJ ${pending(e.cnpj, "CNPJ")}, com sede em ${pending(e.address, "endereço")}`;
+const whatsapp = siteConfig.contact.whatsapp;
+const dataContact = e.dpoEmail ? `${e.dpoEmail} ou pelo WhatsApp ${whatsapp}` : `WhatsApp ${whatsapp}`;
 
 export const privacyPolicy: LegalDocument = {
   title: "Política de Privacidade",
@@ -10,9 +12,9 @@ export const privacyPolicy: LegalDocument = {
   sections: [
     {
       id: "controlador",
-      title: "Quem é o controlador",
+      title: "Quem é o responsável pelos dados",
       paragraphs: [
-        `O controlador dos dados é a ${e.tradeName} (${controller}).`,
+        `A responsável (controladora) pelos dados é a ${e.tradeName}${entityDetails({ withAddress: true })}, que mantém este site. O contato é o WhatsApp ${whatsapp} ou o Instagram @movyxa.tecnologia.`,
       ],
     },
     {
@@ -40,7 +42,8 @@ export const privacyPolicy: LegalDocument = {
       id: "cookies",
       title: "Cookies e tecnologias de rastreamento",
       paragraphs: [
-        "Este site não utiliza cookies, pixels, ferramentas de analytics ou qualquer tecnologia de rastreamento. As fontes e imagens são servidas pelo próprio site, sem requisições a serviços de terceiros durante a navegação.",
+        "Este site não utiliza cookies, pixels, ferramentas de analytics ou tecnologia própria de rastreamento.",
+        "Parte das fotos e dos vídeos é carregada de serviços externos (Unsplash, Mixkit e Vercel). Os sites de demonstração também usam fontes do Google e, no modelo de câmara municipal, o VLibras. Ao entregar esses arquivos, esses serviços recebem dados técnicos do acesso, como o endereço IP, e seguem as próprias políticas de privacidade.",
         "Se isso mudar, esta política será atualizada e pediremos o seu consentimento antes de ativar qualquer recurso não essencial.",
       ],
     },
@@ -55,7 +58,7 @@ export const privacyPolicy: LegalDocument = {
       id: "compartilhamento",
       title: "Compartilhamento e retenção",
       paragraphs: [
-        "Não vendemos nem compartilhamos dados pessoais. O provedor de hospedagem atua como operador, tratando os registros técnicos em nosso nome.",
+        "Não vendemos dados pessoais. Os serviços externos citados acima recebem apenas os dados técnicos necessários para entregar fotos, vídeos, fontes e acessibilidade. O provedor de hospedagem atua como operador, tratando os registros técnicos em nosso nome.",
         "Os registros de acesso são mantidos pelo prazo legal de 6 (seis) meses e depois eliminados, salvo ordem judicial em contrário.",
       ],
     },
@@ -81,10 +84,10 @@ export const privacyPolicy: LegalDocument = {
     },
     {
       id: "encarregado",
-      title: "Encarregado (DPO) e contato",
+      title: "Contato sobre dados pessoais",
       paragraphs: [
-        `Encarregado pelo tratamento de dados: ${pending(e.dpoName, "nome do encarregado")}.`,
-        `Para exercer seus direitos ou tirar dúvidas, escreva para ${pending(e.dpoEmail, "e-mail do encarregado")}. Responderemos em até 15 dias.`,
+        ...(e.dpoName ? [`Encarregado pelo tratamento de dados: ${e.dpoName}.`] : []),
+        `Para exercer seus direitos ou tirar dúvidas, fale com a gente: ${dataContact}. Responderemos em até 15 dias.`,
       ],
     },
     {

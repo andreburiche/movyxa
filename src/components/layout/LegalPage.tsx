@@ -1,5 +1,5 @@
 import { CalendarDays } from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
+import { RibbonField } from "@/components/effects/RibbonField";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import type { LegalDocument } from "@/data/legal/shared";
@@ -19,12 +19,11 @@ export function LegalPage({ document }: { document: LegalDocument }) {
 
   return (
     <SiteShell>
-      <section className="bg-hero relative isolate overflow-hidden pt-32 pb-14 text-text-inverse lg:pt-36">
-        <div aria-hidden="true" className="bg-grid-dark absolute inset-0 -z-10" />
-        <Container className="max-w-5xl">
-          <Badge tone="dark">Transparência e LGPD</Badge>
-          <h1 className="text-heading mt-5 font-semibold tracking-tight text-white">{title}</h1>
-          <p className="text-lead mt-4 max-w-3xl text-text-inverse-muted">{summary}</p>
+      <section className="bg-hero relative isolate overflow-hidden pt-36 pb-16 text-text-inverse lg:pt-48 lg:pb-24">
+        <RibbonField variant="stream" className="absolute inset-0 -z-10 opacity-60" />
+        <Container className="max-w-[1400px]">
+          <h1 className="display-xl text-white">{title}</h1>
+          <p className="text-lead mt-4 max-w-3xl text-white/80">{summary}</p>
           <p className="mt-6 inline-flex items-center gap-2 text-sm text-text-inverse-muted">
             <CalendarDays aria-hidden="true" className="size-4 text-accent" />
             Última atualização: <time dateTime={updatedAt}>{formatDate(updatedAt)}</time>
@@ -32,7 +31,7 @@ export function LegalPage({ document }: { document: LegalDocument }) {
         </Container>
       </section>
 
-      <Container className="grid max-w-5xl gap-10 py-14 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14 lg:py-20">
+      <Container className="grid max-w-[1400px] gap-10 py-14 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14 lg:py-20">
         <LegalToc sections={sections.map(({ id, title }) => ({ id, title }))} />
 
         <article className="min-w-0">
@@ -47,12 +46,12 @@ export function LegalPage({ document }: { document: LegalDocument }) {
                 id={`${section.id}-title`}
                 className="flex items-baseline gap-3 text-title font-semibold text-text-primary"
               >
-                <span aria-hidden="true" className="font-display text-sm text-primary">
-                  {String(index + 1).padStart(2, "0")}
+                <span aria-hidden="true" className="text-primary tabular-nums">
+                  {index + 1}.
                 </span>
                 {section.title}
               </h2>
-              <div className="mt-4 space-y-3 text-[0.9375rem] leading-relaxed text-text-secondary">
+              <div className="mt-4 max-w-[68ch] space-y-3 text-[1.0625rem] leading-relaxed text-text-secondary">
                 {section.paragraphs?.map((paragraph) => (
                   <p key={paragraph}>
                     <LegalText text={paragraph} />
@@ -71,11 +70,11 @@ export function LegalPage({ document }: { document: LegalDocument }) {
             </section>
           ))}
 
-          <div className="card-tech mt-6 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-4 rounded-[1.5rem] bg-surface p-6 sm:p-8 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-text-secondary">
               Ficou com alguma dúvida sobre este documento?
             </p>
-            <ButtonLink href={siteConfig.contact.href} size="md" withArrow>
+            <ButtonLink href={siteConfig.contact.href} size="md">
               {siteConfig.contact.label}
             </ButtonLink>
           </div>

@@ -8,7 +8,7 @@ type Size = "md" | "lg";
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-lime text-surface-darker hover:bg-[#b5dc22] shadow-[0_12px_32px_-14px_rgb(200_240_49/0.7)]",
+    "bg-lime text-surface-darker hover:bg-[#b5dc22]",
   "outline-dark":
     "border border-white/30 bg-white/5 text-text-inverse hover:border-white/60 hover:bg-white/10",
   "outline-light":
@@ -41,7 +41,7 @@ export function ButtonLink({
     <SmartLink
       href={href}
       className={cn(
-        "group inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[background-color,border-color,color,box-shadow,scale] duration-200 ease-out active:scale-[0.97]",
+        "group inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[background-color,border-color,color,box-shadow,scale] duration-150 ease-[var(--ease-out)] active:scale-[0.97]",
         variantClasses[variant],
         sizeClasses[size],
         className,
@@ -52,7 +52,7 @@ export function ButtonLink({
       {withArrow === "circle" ? (
         <span
           aria-hidden="true"
-          className="-mr-3 inline-flex size-8 items-center justify-center rounded-full bg-white text-surface-darker transition-transform duration-300 group-hover:translate-x-1"
+          className="-mr-3 inline-flex size-8 items-center justify-center rounded-full bg-white text-surface-darker transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-0.5"
         >
           <ArrowRight className="size-4" />
         </span>
@@ -60,7 +60,7 @@ export function ButtonLink({
         withArrow && (
           <ArrowRight
             aria-hidden="true"
-            className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+            className="size-4 transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-0.5"
           />
         )
       )}

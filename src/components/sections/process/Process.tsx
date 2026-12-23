@@ -1,48 +1,35 @@
 import { Container } from "@/components/ui/Container";
-import { GradientText } from "@/components/ui/GradientText";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { processSteps } from "@/data/process";
-import { revealDelay } from "@/lib/reveal";
 
+/**
+ * Como trabalhamos: cinco etapas ligadas por uma fita que se preenche com a rolagem. A numeração
+ * fica porque a ordem importa. O texto está sempre visível; só a fita se move.
+ */
 export function Process() {
   return (
-    <section aria-labelledby="processo-title" className="bg-background pt-section">
+    <section id="processo" aria-labelledby="processo-title" className="scroll-mt-12 bg-background py-section">
       <Container>
         <SectionHeading
           id="processo-title"
-          eyebrow="Como trabalhamos"
           align="split"
-          title={
-            <>
-              Da ideia ao <GradientText>resultado.</GradientText>
-            </>
-          }
-          description="Você acompanha cada etapa do projeto, com transparência e foco em resultado."
+          title="Da ideia ao resultado, em cinco etapas."
+          description="Você acompanha cada entrega. Vale para uma prefeitura ou para uma loja."
         />
 
-        <div className="relative isolate mt-10 lg:mt-12">
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 top-[2.375rem] -z-10 hidden h-0.5 bg-[linear-gradient(90deg,transparent,#0b5d2c_12%,#16a34a_50%,#9ad21c_88%,transparent)] opacity-60 lg:block"
-          />
-          <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
-            {processSteps.map(({ number, icon: Icon, title, description }, index) => (
-              <li key={number} data-reveal style={revealDelay(index * 110)}>
-                <div className="card-tech group flex h-full gap-4 p-4 lg:flex-col lg:gap-3 xl:flex-row xl:gap-4">
-                  <span className="bg-lime inline-flex size-11 shrink-0 items-center justify-center rounded-xl text-surface-darker shadow-glow transition-transform duration-300 group-hover:scale-105">
-                    <Icon aria-hidden="true" className="size-5" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-display text-sm font-semibold text-primary">
-                      <span className="sr-only">Etapa </span>
-                      {number}
-                    </p>
-                    <h3 className="text-base font-semibold text-text-primary">{title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-                      {description}
-                    </p>
-                  </div>
-                </div>
+        <div data-scene className="mt-12 lg:mt-16">
+          <div aria-hidden="true" className="hidden h-4 overflow-hidden rounded-full bg-text-primary/10 lg:block">
+            <div className="process-ribbon h-full rounded-full" />
+          </div>
+          <ol className="grid gap-8 sm:grid-cols-2 lg:mt-8 lg:grid-cols-5 lg:gap-8">
+            {processSteps.map(({ number, title, description }) => (
+              <li key={number} className="max-lg:grid max-lg:grid-cols-[3.5rem_1fr] max-lg:border-t-4 max-lg:border-leaf max-lg:pt-5">
+                <p className="font-wide row-span-2 text-5xl leading-none font-semibold tracking-[-0.05em] text-primary tabular-nums">
+                  <span className="sr-only">Etapa </span>
+                  {Number(number)}
+                </p>
+                <h3 className="font-wide text-[1.375rem] leading-tight font-semibold tracking-[-0.03em] lg:mt-4 text-text-primary">{title}</h3>
+                <p className="mt-2 max-w-[34ch] leading-relaxed text-text-secondary">{description}</p>
               </li>
             ))}
           </ol>

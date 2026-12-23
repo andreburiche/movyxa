@@ -21,12 +21,24 @@ export interface VideoMedia {
 }
 
 export const media = {
-  /** Mixkit #41642 — programador trabalhando com código em monitores. */
+  /** Mixkit #49845 — vista aérea de prédios corporativos de vidro. Opções em /videos-hero. */
   heroVideo: {
-    desktop: mixkit(41642, 1080),
-    mobile: mixkit(41642, 720),
-    poster: unsplash("1555066931-4365d14bab8c", 1920),
+    desktop: mixkit(49845, 1080),
+    mobile: mixkit(49845, 720),
+    poster: unsplash("1486406146926-c627a92ad1ab", 1920),
   } satisfies VideoMedia,
+
+  /** Fotos dos dois públicos (seção "Para quem"). */
+  audiences: {
+    public: {
+      src: unsplash("1749092042994-618ea2d25c87", 1100),
+      alt: "Torres do Congresso Nacional, em Brasília.",
+    },
+    private: {
+      src: unsplash("1758873268695-1b55590e507a", 1100),
+      alt: "Equipe de uma empresa colaborando em volta de uma tela de computador.",
+    },
+  },
 
   /** Mixkit #4809 — equipe em reunião de trabalho (vista de cima). */
   contactVideo: {
@@ -75,3 +87,18 @@ export const media = {
     unsplash("1677442135703-1787eea5ce01", 1000), // Inteligência Artificial — circuito em forma de cérebro
   ],
 } as const;
+
+/** Vídeos candidatos para o topo da home (página de comparação em /videos-hero). */
+export const heroVideoOptions = [
+  { id: 49845, title: "Prédios corporativos vistos do alto", hd: true },
+  { id: 41375, title: "Cidade ao entardecer, vista aérea", hd: true },
+  { id: 4547, title: "Equipe em reunião em volta da mesa", hd: true },
+  { id: 13231, title: "Time planejando um projeto no escritório", hd: false },
+  { id: 46680, title: "Brainstorming na mesa de reunião", hd: false },
+  { id: 23158, title: "Equipe de tecnologia na sala de servidores", hd: false },
+  { id: 23016, title: "Central de monitoramento com várias telas", hd: false },
+  { id: 41642, title: "Programador com código na tela (vídeo atual)", hd: true },
+].map((option) => ({
+  ...option,
+  src: mixkit(option.id, option.hd ? 1080 : 720),
+}));

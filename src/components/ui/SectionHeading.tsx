@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { Badge } from "./Badge";
 
 interface SectionHeadingProps {
   id: string;
@@ -12,10 +11,13 @@ interface SectionHeadingProps {
   className?: string;
 }
 
-/** Cabeçalho padrão de seção: badge + H2 + descrição (lado a lado no desktop quando "split"). */
+/**
+ * Cabeçalho padrão de seção: H2 + descrição (lado a lado no desktop quando "split").
+ * Sem rótulo acima do título (regra impeccable): o título fala por si. `eyebrow` é aceito
+ * só por compatibilidade e não é exibido.
+ */
 export function SectionHeading({
   id,
-  eyebrow,
   title,
   description,
   tone = "light",
@@ -26,19 +28,17 @@ export function SectionHeading({
 
   return (
     <div
-      data-reveal
       className={cn(
         "flex flex-col gap-5",
         align === "split" && "lg:flex-row lg:items-end lg:justify-between lg:gap-16",
         className,
       )}
     >
-      <div className="max-w-2xl">
-        {eyebrow && <Badge tone={tone}>{eyebrow}</Badge>}
+      <div className="max-w-[20ch] text-heading">
         <h2
           id={id}
           className={cn(
-            "text-heading mt-5 font-semibold tracking-tight",
+            "text-heading font-semibold tracking-[-0.035em]",
             isDark ? "text-text-inverse" : "text-text-primary",
           )}
         >

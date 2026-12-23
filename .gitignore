@@ -25,6 +25,7 @@
 *.pem
 _backup/
 _modelos-premium/
+.claude/
 
 # debug
 npm-debug.log*
@@ -41,3 +42,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# prévia local do site (http://localhost/movixa/previa/)
+/previa/

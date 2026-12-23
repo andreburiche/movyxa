@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Câmara Municipal de Porto Esmeralda · Portal da Câmara</title>
+<meta name="description" content="Modelo de portal MOVYXA para câmaras municipais: sessões ao vivo, painel de votação, legislação com busca, transparência no padrão PNTP/TCE, Carta de Serviços e ouvidoria.">
+<meta name="theme-color" content="#061a17">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<script>document.documentElement.className+=" js"</script>
+<style>
+:root{--fs:1;--night:#061a17;--deep:#0a2420;--glass:rgb(255 255 255/.06);--gline:rgb(255 255 255/.12);--ink:#0a1f1b;--paper:#eef3f1;--card:#fff;--mu:#5b716b;--line:#d5e0dc;--tx:#eaf4ef;--tmu:#93b2a9;--brass:#d8b46a;--sea:#5fd3c0;--yes:#3fd68a;--no:#ff6b5b;--ease:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)}
+html{font-size:calc(100% * var(--fs))}
+[id]{scroll-margin-top:84px}
+body{font-family:"Instrument Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.02;margin:0}
+.w{width:min(1280px,100% - 2.5rem);margin-inline:auto}
+@media (min-width:768px){.w{width:min(1280px,100% - 5rem)}}
+.k{display:flex;align-items:center;gap:.6rem;font-size:.85rem;font-weight:600;color:var(--mu)}
+.k::before{content:"";width:26px;height:1.5px;background:currentColor;opacity:.6}
+.dark .k{color:var(--sea)}
+.sec{padding:clamp(5rem,10vw,8.5rem) 0}
+.dark{background:var(--night);color:var(--tx)}
+.big{font-size:clamp(2.4rem,5.6vw,4.8rem)}
+.mid{font-size:clamp(2rem,4vw,3.4rem)}
+.lede{font-size:1.1rem;color:var(--mu);max-width:50ch;margin:1.2rem 0 0}
+.dark .lede{color:var(--tmu)}
+.head{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:end;margin-bottom:3rem}
+.head h2{margin-top:1rem}
+.head .lede{margin:0;justify-self:end}
+@media (max-width:860px){.head{grid-template-columns:1fr}.head .lede{justify-self:start}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.7rem 1.35rem;border-radius:999px;font-weight:600;font-size:.94rem;text-decoration:none;border:0;cursor:pointer;transition:transform .2s var(--ease),background-color .2s,box-shadow .2s,color .2s}
+.btn:active{transform:scale(.97)}
+.b-brass{background:var(--brass);color:#1b1404}.b-brass:hover{background:#e6c47f}
+.b-glass{background:var(--glass);color:#fff;box-shadow:inset 0 0 0 1px var(--gline);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.b-glass:hover{background:rgb(255 255 255/.14)}
+.b-ink{background:var(--ink);color:#fff}.b-ink:hover{background:#163a33}
+.chip{display:inline-flex;align-items:center;gap:.35rem;padding:.22rem .65rem;border-radius:999px;font-size:.75rem;font-weight:600;background:#e2ebe8;color:#2c4a43}
+.chip.ok{background:#d9f3e6;color:#13764a}.chip.warn{background:#f8ecd2;color:#80590c}.chip.no{background:#fde3df;color:#b4321f}
+
+/* acessibilidade + cabeçalho */
+.hd{position:fixed;top:0;inset-inline:0;z-index:60;color:#fff;transition:background-color .35s,color .35s,box-shadow .35s}
+.hd.is-scrolled{background:rgb(6 26 23/.82);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 1px 0 rgb(255 255 255/.08)}
+.a11y{font-size:.76rem;color:rgb(255 255 255/.7);border-bottom:1px solid rgb(255 255 255/.08)}
+.a11y .w{display:flex;justify-content:space-between;gap:1rem;min-height:32px;align-items:center}
+.a11y nav,.a11y .tools{display:flex;gap:1rem;align-items:center}
+.a11y a{text-decoration:none}.a11y a:hover{color:#fff}
+.a11y button{background:transparent;border:0;color:inherit;cursor:pointer;padding:.15rem .35rem;border-radius:5px;font-weight:600}
+.a11y button:hover{background:rgb(255 255 255/.12);color:#fff}
+.a11y button[aria-pressed=true]{background:var(--brass);color:#1b1404}
+@media (max-width:760px){.a11y nav{display:none}.a11y .w{justify-content:flex-end}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;min-height:70px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand svg{width:34px;height:40px;flex:none}
+.brand b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.02rem;line-height:1.1;font-weight:600;letter-spacing:-.01em}
+.brand small{display:block;font-size:.72rem;opacity:.7}
+.nav{display:flex;gap:.3rem;padding:.3rem;border-radius:999px;background:rgb(255 255 255/.06);box-shadow:inset 0 0 0 1px rgb(255 255 255/.1)}
+.nav a{text-decoration:none;font-size:.88rem;font-weight:500;padding:.45rem .85rem;border-radius:999px;transition:background-color .2s}
+.nav a:hover{background:rgb(255 255 255/.12)}
+.menu-btn{display:none;min-height:44px;padding:0 1.1rem;border-radius:999px;border:0;background:rgb(255 255 255/.1);color:#fff;font-weight:600;cursor:pointer}
+@media (max-width:1100px){.nav,.bar .b-brass{display:none}.menu-btn{display:block}
+ .nav.is-open{display:flex;position:fixed;inset:0;z-index:-1;flex-direction:column;justify-content:center;align-items:center;background:var(--night);border-radius:0;font-size:1.6rem;gap:.6rem}}
+
+/* abertura */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;isolation:isolate;overflow:hidden}
+.hero .bg-media{z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(6 26 23/.55) 0%,rgb(6 26 23/.05) 30%,rgb(6 26 23/.35) 60%,rgb(6 26 23/.96) 100%),linear-gradient(90deg,rgb(6 26 23/.55),transparent 60%)}
+.hero-grid>*{min-width:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:3rem;align-items:end;padding-bottom:2.2rem}
+.hero h1{font-size:clamp(3rem,8.4vw,7.6rem);line-height:.9;letter-spacing:-.045em;font-weight:600}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;animation:rise 1.1s var(--ease) both}
+.hero h1 span:nth-child(2) i{animation-delay:.08s}.hero h1 span:nth-child(3) i{animation-delay:.16s}
+@keyframes rise{from{transform:translateY(105%)}}
+.hero .lede{color:rgb(255 255 255/.82);animation:fade 1s .45s both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+.ask{margin-top:1.8rem;display:flex;align-items:center;gap:.5rem;max-width:640px;padding:.4rem .4rem .4rem 1.2rem;border-radius:999px;background:rgb(255 255 255/.1);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:fade 1s .6s both}
+.ask svg{width:20px;height:20px;flex:none;opacity:.8}
+.ask input{flex:1;min-width:0;min-height:44px;border:0;outline:0;background:transparent;color:#fff;font-size:1rem}
+.ask input::placeholder{color:rgb(255 255 255/.6)}
+.live{border-radius:24px;padding:1.3rem;background:rgb(6 26 23/.5);box-shadow:inset 0 0 0 1px rgb(255 255 255/.14);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);animation:fade 1s .75s both}
+.live-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.8rem;color:rgb(255 255 255/.75)}
+.dot{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;color:#fff}
+.dot::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 0 0 rgb(255 77 77/.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgb(255 77 77/0)}100%{box-shadow:0 0 0 0 rgb(255 77 77/0)}}
+.live h2{font-size:1.5rem;margin:.9rem 0 .2rem;letter-spacing:-.02em}
+.live p{margin:0;font-size:.86rem;color:rgb(255 255 255/.7)}
+.count{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1.1rem 0}
+.count div{border-radius:14px;background:rgb(255 255 255/.07);padding:.6rem;text-align:center}
+.count b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.7rem;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.count small{font-size:.7rem;color:rgb(255 255 255/.6)}
+.live .btn{width:100%}
+.ticker{border-top:1px solid rgb(255 255 255/.12);overflow:hidden;font-size:.86rem;color:rgb(255 255 255/.78)}
+.ticker-track{display:flex;gap:3rem;width:max-content;padding:1rem 0;animation:tick 48s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker span{display:inline-flex;gap:.6rem;align-items:center;white-space:nowrap}
+.ticker b{color:var(--brass);font-weight:600}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:1.6rem;padding-top:9rem}}
+
+/* história presa à rolagem */
+.story{position:relative;height:520vh;background:var(--night)}
+.view{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff;isolation:isolate}
+.sc{position:absolute;inset:0;opacity:0;transition:opacity 1.1s var(--ease);z-index:-2}
+.sc.on{opacity:1}
+.sc>video,.sc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));will-change:transform}
+.view::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(6 26 23/.92) 0%,rgb(6 26 23/.6) 45%,rgb(6 26 23/.1) 100%),linear-gradient(0deg,rgb(6 26 23/.7),transparent 40%)}
+.story-in{height:100%;display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.steps-idx{list-style:none;margin:0;padding:0;display:grid;gap:.3rem;counter-reset:s}
+.steps-idx button{display:flex;align-items:center;gap:.8rem;background:none;border:0;color:rgb(255 255 255/.45);cursor:pointer;padding:.35rem 0;font-size:.85rem;font-weight:600;text-align:left;transition:color .3s}
+.steps-idx button::before{content:"";width:18px;height:1.5px;background:currentColor;transition:width .4s var(--ease)}
+.steps-idx button[aria-current=true]{color:#fff}
+.steps-idx button[aria-current=true]::before{width:44px;background:var(--brass)}
+.panes{position:relative;min-height:22rem}
+.pane{position:absolute;inset:auto 0 50% 0;transform:translateY(50%);max-width:640px;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s}
+.pane.on{opacity:1;visibility:visible}
+.pane .n{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:.95rem;color:var(--brass);font-weight:600}
+.pane h3{font-size:clamp(2.4rem,5.4vw,4.6rem);letter-spacing:-.04em;margin:.6rem 0 1rem}
+.pane p{font-size:1.1rem;color:rgb(255 255 255/.8);max-width:46ch;margin:0}
+.pane .facts{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.6rem}
+.pane .facts span{padding:.55rem .9rem;border-radius:14px;background:rgb(255 255 255/.08);box-shadow:inset 0 0 0 1px rgb(255 255 255/.12);font-size:.85rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pane .facts b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.3rem;letter-spacing:-.02em}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgb(255 255 255/.1)}
+.prog i{display:block;height:100%;background:var(--brass);transform-origin:left;transform:scaleX(var(--p,0))}
+.story-k{position:absolute;top:120px;left:0;right:0}
+@media (max-width:760px){.story-in{grid-template-columns:1fr;align-content:end;padding-bottom:4rem}.steps-idx{display:flex;gap:.3rem;order:2}.steps-idx button{font-size:0;padding:.5rem 0}.steps-idx button::before{width:22px}.steps-idx button[aria-current=true]::before{width:40px}.panes{min-height:24rem}.pane{inset:auto 0 0 0;transform:none}
+ .view::after{background:linear-gradient(0deg,rgb(6 26 23/.95) 15%,rgb(6 26 23/.35) 70%,rgb(6 26 23/.5))}}
+html:not(.js) .story,.no-motion .story{height:auto}
+html:not(.js) .view,.no-motion .view{position:relative}
+html:not(.js) .sc:first-child,.no-motion .sc:first-child{opacity:1}
+
+/* painel de transparência */
+.tp{background:radial-gradient(90% 70% at 80% 0%,#0f3b34 0%,var(--night) 60%)}
+.console{border-radius:28px;background:linear-gradient(180deg,rgb(255 255 255/.06),rgb(255 255 255/.02));box-shadow:inset 0 0 0 1px rgb(255 255 255/.1),0 40px 80px rgb(0 0 0/.35);overflow:hidden}
+.c-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.4rem;border-bottom:1px solid rgb(255 255 255/.08);font-size:.82rem;color:var(--tmu);flex-wrap:wrap}
+.c-top .tabs{display:flex;gap:.3rem}
+.c-top .tabs button{border:0;background:transparent;color:var(--tmu);padding:.4rem .8rem;border-radius:999px;cursor:pointer;font-weight:600;font-size:.82rem}
+.c-top .tabs button[aria-selected=true]{background:rgb(255 255 255/.1);color:#fff}
+.c-grid{display:grid;grid-template-columns:300px 1fr;min-height:420px}
+.c-side{padding:1.6rem;border-right:1px solid rgb(255 255 255/.08);display:grid;gap:1.4rem;align-content:start}
+.gauge{position:relative;width:200px;height:200px;margin:0 auto}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:10}
+.gauge .tr{stroke:rgb(255 255 255/.08)}
+.gauge .fg{stroke:url(#gg);stroke-linecap:round;stroke-dasharray:540;stroke-dashoffset:calc(540 - 540 * var(--g,0));transition:stroke-dashoffset 1.6s var(--ease)}
+.gauge .lbl{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.gauge .lbl b{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:2.8rem;letter-spacing:-.04em;line-height:1}
+.gauge .lbl small{font-size:.78rem;color:var(--tmu)}
+.seal{display:flex;gap:.8rem;align-items:center;padding:.9rem;border-radius:16px;background:rgb(95 211 192/.08);box-shadow:inset 0 0 0 1px rgb(95 211 192/.25);font-size:.84rem}
+.seal svg{width:30px;height:30px;color:var(--sea);flex:none}
+.seal small{display:block;color:var(--tmu)}
+.c-main{padding:1.6rem;display:grid;gap:1.4rem;align-content:start}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.kpi{padding:1rem;border-radius:16px;background:rgb(255 255 255/.04);box-shadow:inset 0 0 0 1px rgb(255 255 255/.07)}
+.kpi small{display:block;font-size:.76rem;color:var(--tmu)}
+.kpi b{display:block;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.6rem;letter-spacing:-.03em;margin-top:.2rem}
+.kpi em{font-style:normal;font-size:.75rem;color:var(--yes)}
+.chart{position:relative;height:170px;display:flex;align-items:flex-end;gap:.5rem;padding-top:1rem;border-bottom:1px solid rgb(255 255 255/.1)}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:.4rem;height:100%;justify-content:flex-end}
+.chart i{display:block;width:100%;max-width:34px;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,var(--sea),rgb(95 211 192/.25));height:calc(var(--h) * var(--g,0) * 1%);transition:height 1.2s var(--ease)}
+.chart div:last-child i{background:linear-gradient(180deg,var(--brass),rgb(216 180 106/.25))}
+.chart span{font-size:.7rem;color:var(--tmu)}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.items a{display:flex;align-items:center;gap:.6rem;padding:.7rem .8rem;border-radius:12px;background:rgb(255 255 255/.03);font-size:.84rem;text-decoration:none;color:#dcebe6;transition:background-color .2s}
+.items a:hover{background:rgb(255 255 255/.08)}
+.items a::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgb(63 214 138/.15);color:var(--yes);font-size:.7rem;font-weight:700;flex:none}
+@media (max-width:980px){.c-grid{grid-template-columns:1fr}.c-side{border-right:0;border-bottom:1px solid rgb(255 255 255/.08);grid-template-columns:200px 1fr;align-items:center}.items{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.c-side{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.items{grid-template-columns:1fr}}
+
+/* sessões + painel de votação */
+.ses>*{min-width:0}
+.ses{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.2rem}
+.player{position:relative;border-radius:28px;overflow:hidden;min-height:460px;display:flex;flex-direction:column;justify-content:space-between;padding:1.5rem;color:#fff;isolation:isolate;text-decoration:none}
+.player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
+.player:hover img{transform:scale(1.04)}
+.player::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(6 26 23/.3),rgb(6 26 23/.9))}
+.player .pl{width:84px;height:84px;border-radius:50%;margin:auto;display:grid;place-items:center;background:rgb(255 255 255/.16);box-shadow:inset 0 0 0 1px rgb(255 255 255/.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .3s var(--ease)}
+.player:hover .pl{transform:scale(1.07)}
+.player h3{font-size:2rem}
+.player p{margin:.4rem 0 0;color:rgb(255 255 255/.75);font-size:.92rem}
+.board{border-radius:28px;background:var(--night);color:var(--tx);padding:1.5rem;display:grid;gap:1rem;box-shadow:0 30px 60px rgb(6 26 23/.18)}
+.board-h{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.board-h h3{font-size:1.3rem;letter-spacing:-.02em}
+.board-h small{display:block;color:var(--tmu);font-size:.8rem;margin-top:.3rem}
+.board select{max-width:100%;background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.14);color:#fff;border-radius:10px;min-height:40px;padding:0 .6rem}
+.board select option{color:#000}
+.seats{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;list-style:none;margin:0;padding:0}
+.seat{display:flex;align-items:center;gap:.6rem;padding:.5rem .7rem;border-radius:10px;background:rgb(255 255 255/.04);font-size:.84rem}
+.seat i{width:10px;height:10px;border-radius:50%;background:rgb(255 255 255/.15);flex:none;transition:background-color .3s,box-shadow .3s}
+.seat[data-v=s] i{background:var(--yes);box-shadow:0 0 10px var(--yes)}
+.seat[data-v=n] i{background:var(--no);box-shadow:0 0 10px var(--no)}
+.seat[data-v=a] i{background:var(--brass);box-shadow:0 0 10px var(--brass)}
+.seat em{margin-left:auto;font-style:normal;font-size:.74rem;color:var(--tmu)}
+.tally{display:flex;gap:1.2rem;align-items:center;padding-top:.8rem;border-top:1px solid rgb(255 255 255/.08);font-size:.85rem;color:var(--tmu)}
+.tally b{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.5rem;color:#fff;margin-right:.25rem}
+.tally .res{margin-left:auto;padding:.35rem .8rem;border-radius:999px;font-weight:700;font-size:.8rem}
+.res.ap{background:rgb(63 214 138/.15);color:var(--yes)}.res.rj{background:rgb(255 107 91/.15);color:var(--no)}
+.pauta{margin-top:1.2rem;border-radius:24px;background:var(--card);border:1px solid var(--line);padding:.4rem 1.4rem}
+.pauta li{display:grid;grid-template-columns:110px 1fr auto;gap:1rem;align-items:center;padding:1rem 0;border-top:1px solid var(--line);font-size:.94rem}
+.pauta li:first-child{border-top:0}
+.pauta li b{font-family:"Bricolage Grotesque",system-ui,sans-serif;color:#1d5a4e}
+.pauta ul{list-style:none;margin:0;padding:0}
+@media (max-width:960px){.ses{grid-template-columns:minmax(0,1fr)}.player{min-height:340px}}
+@media (max-width:560px){.seats{grid-template-columns:1fr}.pauta li{grid-template-columns:1fr;gap:.3rem}}
+
+/* legislação */
+.palette{border-radius:28px;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 70px rgb(10 31 27/.08);overflow:hidden}
+.pal-in{display:flex;align-items:center;gap:.8rem;padding:1.1rem 1.4rem;border-bottom:1px solid var(--line)}
+.pal-in svg{width:22px;height:22px;color:#1d5a4e;flex:none}
+.pal-in input{flex:1;min-width:0;border:0;outline:0;font-size:1.2rem;background:transparent;color:var(--ink)}
+.pal-in kbd{font:600 .75rem "Instrument Sans",system-ui,sans-serif;padding:.2rem .5rem;border-radius:6px;background:#eef3f1;color:var(--mu)}
+.pal-f{display:flex;flex-wrap:wrap;gap:.5rem;padding:.9rem 1.4rem;border-bottom:1px solid var(--line);background:#f7faf9}
+.pal-f select{min-height:38px;border-radius:999px;border:1px solid var(--line);padding:0 .9rem;background:#fff;color:var(--ink);font-weight:500;font-size:.86rem}
+.pal-f p{margin:0 0 0 auto;align-self:center;font-size:.85rem;color:var(--mu)}
+.laws{list-style:none;margin:0;padding:.4rem;max-height:560px;overflow:auto}
+.law{display:grid;grid-template-columns:44px 1fr auto;gap:1rem;align-items:center;padding:.9rem 1rem;border-radius:16px;transition:background-color .2s}
+.law:hover{background:#f2f7f5}
+.law .ic{width:44px;height:44px;border-radius:12px;background:#e4efeb;color:#1d5a4e;display:grid;place-items:center;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:.8rem}
+.law h3{font-family:"Instrument Sans",system-ui,sans-serif;font-size:.98rem;font-weight:700;letter-spacing:0;line-height:1.3}
+.law p{margin:.15rem 0 .35rem;color:var(--mu);font-size:.9rem}
+.law mark{background:#fbe3a6;border-radius:3px;color:inherit}
+.law .acts{display:flex;gap:.4rem}
+.law .acts a{font-size:.8rem;font-weight:600;color:#1d5a4e;text-decoration:none;padding:.4rem .75rem;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.law .acts a:hover{border-color:#1d5a4e}
+.empty{padding:2.5rem;text-align:center;color:var(--mu)}
+@media (max-width:700px){.law{grid-template-columns:1fr}.law .ic{display:none}.pal-f p{margin:0;width:100%}}
+
+/* vereadores */
+.mesa{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.vr{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;color:#fff;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem}
+.vr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.9);transition:transform 1s var(--ease)}
+.vr:hover img{transform:scale(1.05)}
+.vr::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 45%,rgb(6 26 23/.92))}
+.vr small{font-size:.78rem;color:var(--brass);font-weight:600}
+.vr h3{font-size:1.35rem;margin:.25rem 0 .7rem;letter-spacing:-.02em}
+.vr dl{display:flex;gap:1.2rem;margin:0;font-size:.74rem;color:rgb(255 255 255/.7)}
+.vr dd{margin:0;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.15rem;color:#fff}
+.others{margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.6rem}
+.oth{display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:.88rem}
+.oth .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1d5a4e;color:#fff;font-weight:700;font-size:.8rem;flex:none}
+.oth b{display:block}
+.oth span{color:var(--mu);font-size:.8rem}
+.oth em{margin-left:auto;font-style:normal;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:600;color:#1d5a4e}
+@media (max-width:900px){.mesa{grid-template-columns:1fr 1fr}}
+
+/* Carta de Serviços */
+.cs{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(100% 70% at 15% 0%,#114a40 0%,var(--night) 55%)}
+.cs::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgb(95 211 192/.06) 1px,transparent 1px),linear-gradient(90deg,rgb(95 211 192/.06) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(70% 60% at 50% 20%,#000,transparent)}
+.cs-top{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;margin-bottom:1.2rem}
+.cs-search{display:flex;align-items:center;gap:.6rem;padding:.3rem .3rem .3rem 1.1rem;border-radius:999px;background:rgb(255 255 255/.06);box-shadow:inset 0 0 0 1px rgb(95 211 192/.3)}
+.cs-search svg{width:20px;height:20px;color:var(--sea);flex:none}
+.cs-search input{flex:1;min-height:46px;border:0;outline:0;background:transparent;color:#fff;font-size:1rem}
+.cs-search input::placeholder{color:#7b9b92}
+.cs-mode{display:flex;gap:.3rem;padding:.3rem;border-radius:999px;background:rgb(255 255 255/.05);box-shadow:inset 0 0 0 1px rgb(255 255 255/.08)}
+.cs-mode button{border:0;background:transparent;color:var(--tmu);border-radius:999px;padding:.55rem .9rem;font-size:.84rem;font-weight:600;cursor:pointer;transition:background-color .2s,color .2s}
+.cs-mode button[aria-pressed=true]{background:var(--sea);color:#04221c}
+.cs-cats{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.cs-cats button{border:0;box-shadow:inset 0 0 0 1px rgb(255 255 255/.12);background:transparent;color:#d3e6e0;border-radius:999px;padding:.45rem .9rem;font-size:.85rem;cursor:pointer;transition:box-shadow .2s,background-color .2s}
+.cs-cats button:hover{box-shadow:inset 0 0 0 1px var(--sea)}
+.cs-cats button[aria-pressed=true]{background:rgb(95 211 192/.15);box-shadow:inset 0 0 0 1px var(--sea);color:#fff}
+.cs-cats small{opacity:.6}
+.cs-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.4rem;align-items:start}
+.cs-list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.svc{width:100%;display:grid;grid-template-columns:46px 1fr auto;gap:.9rem;align-items:center;text-align:left;padding:.85rem 1rem;border-radius:18px;border:0;box-shadow:inset 0 0 0 1px rgb(255 255 255/.08);background:rgb(255 255 255/.03);color:inherit;cursor:pointer;transition:box-shadow .2s,background-color .2s}
+.svc:hover{box-shadow:inset 0 0 0 1px rgb(95 211 192/.45);background:rgb(255 255 255/.06)}
+.svc[aria-current=true]{box-shadow:inset 0 0 0 1px var(--sea);background:rgb(95 211 192/.1)}
+.svc .gl{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,rgb(95 211 192/.22),rgb(216 180 106/.14));color:#c6f1e8}
+.svc .gl svg{width:24px;height:24px}
+.svc b{display:block;font-size:.95rem;color:#fff}
+.svc span.d{display:block;font-size:.8rem;color:#8eada4}
+.mode{display:inline-flex;align-items:center;gap:.35rem;font-size:.74rem;font-weight:700;padding:.22rem .6rem;border-radius:999px;white-space:nowrap}
+.mode::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.m-dig{color:#7ee2b0;background:rgb(126 226 176/.12)}.m-par{color:#f0cd83;background:rgb(240 205 131/.12)}.m-pre{color:#a9c6ff;background:rgb(169 198 255/.12)}
+.cs-empty{padding:1.5rem;border:1px dashed rgb(255 255 255/.2);border-radius:18px;color:var(--tmu)}
+.det{position:sticky;top:96px;border-radius:28px;background:linear-gradient(180deg,rgb(255 255 255/.08),rgb(255 255 255/.025));box-shadow:inset 0 0 0 1px rgb(95 211 192/.22),0 30px 60px rgb(0 0 0/.3);overflow:hidden;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.det-hd{padding:1.6rem 1.6rem 1.2rem;display:grid;grid-template-columns:1fr 120px;gap:1rem;align-items:center;border-bottom:1px solid rgb(255 255 255/.08)}
+.det-hd h3{font-size:1.7rem;color:#fff;margin:.6rem 0 .5rem;line-height:1.08}
+.det-hd p{margin:0;color:var(--tmu);font-size:.92rem}
+.det-art{width:120px;height:120px}
+.det-art .orb{transform-origin:60px 60px;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.det-stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid rgb(255 255 255/.08)}
+.det-stats>div{padding:1rem 1.3rem;border-right:1px solid rgb(255 255 255/.08)}
+.det-stats>div:last-child{border-right:0}
+.det-stats small{display:block;font-size:.75rem;color:#86a59c}
+.det-stats b{display:block;font-size:1.02rem;color:#fff;margin-top:.15rem}
+.tbar{height:4px;border-radius:9px;background:rgb(255 255 255/.1);margin-top:.55rem;overflow:hidden}
+.tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--sea),var(--brass));transform-origin:left;transition:transform .7s var(--ease)}
+.det-body{padding:1.4rem 1.6rem 1.6rem;display:grid;gap:1.5rem}
+.det-body h4{margin:0 0 .7rem;font-size:.85rem;color:var(--sea);font-weight:600}
+.flow{list-style:none;margin:0;padding:0;display:grid}
+.flow li{position:relative;display:grid;grid-template-columns:34px 1fr;gap:.8rem;padding-bottom:1rem}
+.flow li:last-child{padding-bottom:0}
+.flow li::after{content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:linear-gradient(var(--sea),rgb(95 211 192/.12))}
+.flow li:last-child::after{display:none}
+.flow b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:.85rem;background:var(--night);border:1.5px solid var(--sea);color:#c6f1e8;box-shadow:0 0 14px rgb(95 211 192/.35)}
+.flow span{padding-top:.4rem;font-size:.92rem;color:#dbeae5}
+.flow span em{display:block;font-style:normal;font-size:.78rem;color:#86a59c;margin-top:.15rem}
+.det.anim .flow li{animation:stepIn .5s var(--ease) both}
+.det.anim .flow li:nth-child(2){animation-delay:.07s}.det.anim .flow li:nth-child(3){animation-delay:.14s}.det.anim .flow li:nth-child(4){animation-delay:.21s}
+@keyframes stepIn{from{opacity:0;transform:translateX(-10px)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.docs,.chan{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.docs label{display:flex;gap:.6rem;align-items:flex-start;font-size:.88rem;color:#dbeae5;cursor:pointer}
+.docs input{accent-color:var(--sea);margin-top:.2rem;width:16px;height:16px;flex:none}
+.docs input:checked+span{color:#86a59c;text-decoration:line-through}
+.docs-prog{font-size:.78rem;color:#86a59c;margin:.5rem 0 0}
+.chan li{display:flex;gap:.55rem;font-size:.88rem;color:#dbeae5}
+.chan li::before{content:"";flex:none;width:6px;height:6px;margin-top:.5rem;border-radius:50%;background:var(--brass)}
+.det-ft{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;padding:1.1rem 1.6rem;border-top:1px solid rgb(255 255 255/.08);background:rgb(0 0 0/.15)}
+.rate{display:flex;align-items:center;gap:.35rem;font-size:.82rem;color:var(--tmu)}
+.rate button{border:0;background:rgb(255 255 255/.06);border-radius:10px;width:36px;height:36px;font-size:1.1rem;cursor:pointer;transition:transform .2s var(--ease),background-color .2s}
+.rate button:hover{transform:translateY(-2px);background:rgb(255 255 255/.12)}
+.rate button[aria-pressed=true]{background:var(--sea)}
+.b-sea{background:var(--sea);color:#04221c}.b-sea:hover{background:#86e3d4}
+.cs-foot{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;font-size:.85rem;color:var(--tmu)}
+.cs-foot b{color:#fff}
+@media (max-width:960px){.cs-list{max-height:430px;overflow:auto;padding-right:.3rem;mask-image:linear-gradient(#000 85%,transparent)}.cs-wrap{grid-template-columns:minmax(0,1fr)}.det{position:static}.cs-top{grid-template-columns:1fr}.two{grid-template-columns:1fr}.cs-mode{overflow-x:auto}}
+@media (max-width:520px){.det-hd{grid-template-columns:1fr}.det-art{display:none}.det-stats{grid-template-columns:1fr}.det-stats>div{border-right:0;border-bottom:1px solid rgb(255 255 255/.08)}}
+
+/* ouvidoria */
+.ouv{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.ouv-steps{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1.1rem}
+.ouv-steps li{display:grid;grid-template-columns:40px 1fr;gap:1rem;font-size:.95rem}
+.ouv-steps b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--brass);font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.form{border-radius:28px;background:var(--card);border:1px solid var(--line);padding:1.6rem;display:grid;gap:1rem;box-shadow:0 30px 70px rgb(10 31 27/.08)}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;padding:.3rem;border-radius:999px;background:#eef3f1}
+.types label{position:relative}
+.types input{position:absolute;opacity:0}
+.types span{display:block;text-align:center;padding:.6rem .3rem;border-radius:999px;font-size:.84rem;font-weight:600;cursor:pointer;color:var(--mu);transition:background-color .2s,color .2s}
+.types input:checked+span{background:var(--ink);color:#fff}
+.types input:focus-visible+span{outline:2px solid #1d5a4e;outline-offset:2px}
+.form .f{display:grid;gap:.35rem;font-size:.84rem;font-weight:600;color:var(--mu)}
+.form input[type=text],.form input[type=email],.form textarea{border:1px solid var(--line);border-radius:14px;padding:.8rem .9rem;background:#fbfdfc;color:var(--ink)}
+.form textarea{min-height:120px;resize:vertical}
+.chk{display:flex;gap:.6rem;align-items:center;font-size:.88rem}
+.receipt{border-radius:16px;background:#d9f3e6;color:#0e5435;padding:1rem;font-size:.9rem}
+@media (max-width:900px){.ouv{grid-template-columns:1fr}.types{grid-template-columns:1fr 1fr;border-radius:18px}}
+
+/* MOVYXA */
+.mx{background:#04100c;color:#e8f6df;position:relative;overflow:hidden;isolation:isolate}
+.mx::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;background:#2f8f2b;filter:blur(150px);opacity:.22;top:-300px;right:-150px;z-index:-1}
+.mx .k{color:#b6f23d}
+.mx h2{font-family:"Instrument Sans",system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;max-width:20ch;margin-top:1rem}
+.mx .lede{color:#b7c9b0;max-width:62ch}
+.cmp{margin-top:2.6rem;border-radius:24px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.1);overflow:hidden}
+.cmp table{width:100%;border-collapse:collapse;font-size:.93rem}
+.cmp th,.cmp td{padding:1rem 1.2rem;text-align:left;vertical-align:top;border-top:1px solid rgb(255 255 255/.08)}
+.cmp thead th{border-top:0;background:rgb(255 255 255/.04);font-size:.85rem;color:#b7c9b0;font-weight:600}
+.cmp thead th:last-child{color:#b6f23d}
+.cmp tbody th{font-weight:600;color:#fff;width:20%}
+.cmp td:nth-child(2){color:#a2b29c}
+.cmp td:last-child{color:#eaf8e0;background:rgb(182 242 61/.05)}
+.cmp td:last-child::before{content:"✓ ";color:#b6f23d;font-weight:700}
+@media (max-width:760px){.cmp thead{display:none}.cmp tr{display:grid;padding:.4rem 0;border-top:1px solid rgb(255 255 255/.1)}.cmp th,.cmp td{border:0;padding:.35rem 1rem}.cmp tbody th{width:auto;padding-top:.8rem}.cmp td:nth-child(2)::before{content:"Portal gratuito: ";color:#7f8f7a}}
+.mx .note{font-size:.82rem;color:#88a080;margin-top:1rem;max-width:80ch}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem}
+.pillar{padding:1.4rem;border-radius:20px;background:rgb(255 255 255/.04);box-shadow:inset 0 0 0 1px rgb(255 255 255/.09)}
+.pillar b{display:block;font-family:"Instrument Sans",system-ui,sans-serif;font-size:2rem;color:#b6f23d;letter-spacing:-.03em}
+.pillar h3{font-family:"Instrument Sans",system-ui,sans-serif;font-size:1.05rem;letter-spacing:0;margin:.4rem 0 .35rem;color:#fff}
+.pillar p{margin:0;color:#a2b29c;font-size:.9rem}
+@media (max-width:860px){.pillars{grid-template-columns:1fr}}
+.mx .cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2.4rem}
+.b-lime{background:#b6f23d;color:#0b1a0f}.b-lime:hover{background:#c8ff55}
+.b-out{color:#e8f6df;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.2)}.b-out:hover{box-shadow:inset 0 0 0 1.5px #b6f23d}
+
+/* rodapé */
+.ft{background:var(--night);color:var(--tmu);font-size:.88rem;padding:4rem 0 6.5rem}
+.ft .w{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.ft h4{color:#fff;margin:0 0 .8rem;font-size:.95rem}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.ft a{text-decoration:none}.ft a:hover{color:#fff}
+.ft .bot{grid-column:1/-1;border-top:1px solid rgb(255 255 255/.08);padding-top:1.4rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:.8rem}
+@media (max-width:860px){.ft .w{grid-template-columns:1fr 1fr}}
+
+/* alto contraste */
+html.hc body,html.hc section,html.hc .story,html.hc .hd,html.hc .form,html.hc .palette,html.hc .board,html.hc .pauta,html.hc .oth,html.hc .det,html.hc .console{background:#000!important;color:#fff!important}
+html.hc .sc,html.hc .hero .bg-media,html.hc .player img,html.hc .vr img{opacity:.25!important}
+html.hc a,html.hc .law h3,html.hc .k{color:#ff0!important}
+html.hc .lede,html.hc p,html.hc small,html.hc span{color:#fff!important}
+html.hc input,html.hc textarea,html.hc select{background:#000!important;color:#fff!important;border:1px solid #fff!important}
+</style>
+</head>
+<body>
+
+<header class="hd" data-header>
+  <div class="a11y">
+    <div class="w">
+      <nav aria-label="Atalhos de acessibilidade">
+        <a href="#conteudo" accesskey="1">Ir para o conteúdo [1]</a>
+        <a href="#menu" accesskey="2">Menu [2]</a>
+        <a href="#busca" accesskey="3">Busca [3]</a>
+        <a href="#rodape" accesskey="4">Rodapé [4]</a>
+      </nav>
+      <div class="tools">
+        <button type="button" data-fs="-1" aria-label="Diminuir texto">A−</button>
+        <button type="button" data-fs="0" aria-label="Texto no tamanho normal">A</button>
+        <button type="button" data-fs="1" aria-label="Aumentar texto">A+</button>
+        <button type="button" id="hc" aria-pressed="false">Alto contraste</button>
+      </div>
+    </div>
+  </div>
+  <div class="w bar">
+    <a class="brand" href="#top" aria-label="Câmara Municipal de Porto Esmeralda, início">
+      <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 1 38 7v15c0 11-7.6 19.6-18 23C9.6 41.6 2 33 2 22V7z" fill="#0f3b34" stroke="#d8b46a" stroke-width="1.2"/><path d="M10 27c3.3-2 6.7-2 10 0s6.7 2 10 0M10 31.5c3.3-2 6.7-2 10 0s6.7 2 10 0" fill="none" stroke="#5fd3c0" stroke-width="1.6" stroke-linecap="round"/><path d="m20 9.5 2.1 4.4 4.8.6-3.5 3.3.9 4.7L20 20.3l-4.3 2.2.9-4.7-3.5-3.3 4.8-.6z" fill="#d8b46a"/></svg>
+      <span><b>Câmara Municipal<br>de Porto Esmeralda</b></span>
+    </a>
+    <nav class="nav" id="menu" aria-label="Menu principal">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#transparencia">Transparência</a>
+      <a href="#sessoes">Sessões</a>
+      <a href="#legislacao">Leis</a>
+      <a href="#vereadores">Vereadores</a>
+      <a href="#carta">Serviços</a>
+      <a href="#ouvidoria">Ouvidoria</a>
+    </nav>
+    <a class="btn b-brass" href="#sessoes">Assistir ao vivo</a>
+    <button class="menu-btn" type="button" data-menu-toggle aria-controls="menu" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<main id="conteudo">
+<section class="hero" id="top" data-cinema>
+  <video class="bg-media" data-src="https://assets.mixkit.co/videos/2621/2621-1080.mp4" data-src-mobile="https://assets.mixkit.co/videos/2621/2621-720.mp4" poster="https://assets.mixkit.co/videos/2621/2621-thumb-1080-0.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="w hero-grid">
+    <div>
+      <h1><span><i>Porto</i></span><span><i>Esmeralda</i></span><span><i>decide aqui.</i></span></h1>
+      <p class="lede">Assista às sessões, veja como cada vereador votou, encontre qualquer lei e acompanhe cada real gasto pela Câmara. Do celular, sem cadastro.</p>
+      <form class="ask" id="busca" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr-only" for="q-hero">Buscar leis e projetos</label>
+        <input id="q-hero" type="search" placeholder="Busque uma lei ou um assunto: IPTU, escola, transporte" autocomplete="off">
+        <button class="btn b-brass" type="submit">Buscar</button>
+      </form>
+    </div>
+    <aside class="live" aria-label="Próxima sessão">
+      <div class="live-top"><span class="dot">Hoje às 18h</span><span>Plenário Ana Dulce</span></div>
+      <h2>38ª Sessão Ordinária</h2>
+      <p>5 itens na pauta · transmissão com Libras</p>
+      <div class="count" id="countdown" aria-live="off"><div><b data-h>00</b><small>horas</small></div><div><b data-m>00</b><small>minutos</small></div><div><b data-s>00</b><small>segundos</small></div></div>
+      <a class="btn b-glass" href="#sessoes">Ver a pauta e o painel de votação</a>
+    </aside>
+  </div>
+  <div class="ticker" aria-label="Últimas decisões">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+</section>
+
+<!-- Da ideia à lei: história presa à rolagem -->
+<section class="story" id="como-funciona" aria-label="Como uma ideia vira lei" data-cinema>
+  <div class="view">
+    <div class="sc on" data-z="1.0,1.12"><video data-lazy="https://assets.mixkit.co/videos/43270/43270-720.mp4" poster="https://assets.mixkit.co/videos/43270/43270-thumb-720-0.jpg" muted loop playsinline aria-hidden="true" style="object-position:50% 30%"></video></div>
+    <div class="sc" data-z="1.0,1.1"><video data-lazy="https://assets.mixkit.co/videos/48712/48712-720.mp4" poster="https://assets.mixkit.co/videos/48712/48712-thumb-720-0.jpg" muted loop playsinline aria-hidden="true"></video></div>
+    <div class="sc" data-z="1.12,1.0"><video data-lazy="https://assets.mixkit.co/videos/48574/48574-720.mp4" poster="https://assets.mixkit.co/videos/48574/48574-thumb-720-0.jpg" muted loop playsinline aria-hidden="true"></video></div>
+    <div class="sc" data-z="1.0,1.15"><img src="https://images.unsplash.com/photo-1768213022263-0414dc145dfd?auto=format&fit=crop&w=2000&q=75" alt="" loading="lazy"></div>
+    <div class="sc" data-z="1.0,1.1"><video data-lazy="https://assets.mixkit.co/videos/50171/50171-720.mp4" poster="https://assets.mixkit.co/videos/50171/50171-thumb-720-0.jpg" muted loop playsinline aria-hidden="true"></video></div>
+    <div class="w story-in">
+      <ol class="steps-idx" id="sIdx">
+        <li><button type="button" aria-current="true">Você sugere</button></li>
+        <li><button type="button" aria-current="false">O vereador apresenta</button></li>
+        <li><button type="button" aria-current="false">As comissões analisam</button></li>
+        <li><button type="button" aria-current="false">O plenário vota</button></li>
+        <li><button type="button" aria-current="false">A lei chega à rua</button></li>
+      </ol>
+      <div class="panes">
+        <div class="pane on"><span class="n">Etapa 1 de 5</span><h3>Toda lei começa com alguém da cidade.</h3><p>Pelo celular, você manda uma sugestão de lei ou apoia uma ideia de outro morador. Com apoio suficiente, ela vira projeto de iniciativa popular.</p><div class="facts"><span><b>1.284</b>sugestões em 2026</span><span><b>gov.br</b>assinatura digital</span></div></div>
+        <div class="pane"><span class="n">Etapa 2 de 5</span><h3>Um vereador transforma a ideia em projeto.</h3><p>O projeto ganha número, autor e texto, e entra no sistema da Câmara. A partir daqui, você pode seguir cada passo e receber avisos.</p><div class="facts"><span><b>112</b>projetos este ano</span><span><b>Avisos</b>por e-mail ou WhatsApp</span></div></div>
+        <div class="pane"><span class="n">Etapa 3 de 5</span><h3>As comissões estudam cada linha.</h3><p>Constituição e Justiça, Finanças e a comissão do tema emitem pareceres públicos. Audiências ouvem quem será afetado.</p><div class="facts"><span><b>9</b>comissões permanentes</span><span><b>Pareceres</b>publicados na íntegra</span></div></div>
+        <div class="pane"><span class="n">Etapa 4 de 5</span><h3>O plenário vota, nome por nome.</h3><p>A votação é nominal e aparece no painel ao vivo. Você vê o voto de cada vereador no mesmo instante.</p><div class="facts"><span><b>11</b>vereadores</span><span><b>Ao vivo</b>com Libras</span></div></div>
+        <div class="pane"><span class="n">Etapa 5 de 5</span><h3>A lei chega à rua, e ao portal.</h3><p>Sancionada, a lei é publicada com texto compilado, histórico de mudanças e certidão digital para quem precisar.</p><div class="facts"><span><b>1.312</b>leis consolidadas</span><span><b>Certidão</b>na hora, grátis</span></div></div>
+      </div>
+    </div>
+    <div class="prog" aria-hidden="true"><i id="sProg"></i></div>
+  </div>
+</section>
+
+<!-- Painel de transparência -->
+<section class="sec dark tp" id="transparencia" aria-labelledby="tp-t">
+  <div class="w">
+    <div class="head">
+      <div><p class="k">Portal da Transparência</p><h2 id="tp-t" class="mid">Cada real da Câmara, à vista em tempo real.</h2></div>
+      <p class="lede">O portal é montado item a item pela matriz do PNTP, a mesma que o Tribunal de Contas usa para dar a nota das câmaras. Nada de PDF escondido: tudo tem busca e exporta em formato aberto.</p>
+    </div>
+    <div class="console" id="console">
+      <div class="c-top">
+        <div class="tabs" role="tablist" aria-label="Período">
+          <button role="tab" aria-selected="true">2026</button>
+          <button role="tab" aria-selected="false" tabindex="-1">2025</button>
+        </div>
+        <span>Atualizado automaticamente · última carga há <b id="ago" style="color:#fff">2 h</b></span>
+      </div>
+      <div class="c-grid" id="cpan" role="tabpanel">
+        <div class="c-side">
+          <div class="gauge"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#5fd3c0"/><stop offset="1" stop-color="#d8b46a"/></linearGradient></defs><circle class="tr" cx="100" cy="100" r="86"/><circle class="fg" cx="100" cy="100" r="86"/></svg>
+            <div class="lbl"><b><span data-count="97.4">97,4</span>%</b><small>índice de transparência</small></div></div>
+          <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18M15 3l-3 18"/></svg><span><b>Nível Diamante</b><small>Simulação para este modelo</small></span></div>
+        </div>
+        <div class="c-main">
+          <div class="kpis">
+            <div class="kpi"><small>Despesa no ano</small><b>R$ <span id="k1">8,42</span> mi</b><em>61% do orçamento</em></div>
+            <div class="kpi"><small>Pessoal sobre a receita</small><b id="k2">3,1%</b><em>limite legal: 6%</em></div>
+            <div class="kpi"><small>Pedidos de informação</small><b id="k3">214</b><em>100% respondidos no prazo</em></div>
+          </div>
+          <div>
+            <p style="margin:0 0 .4rem;font-size:.82rem;color:var(--tmu)">Despesa mensal, em R$ mil</p>
+            <div class="chart" id="chart" role="img" aria-label="Despesa mensal da Câmara"></div>
+          </div>
+          <div class="items">
+            <a href="#transparencia">Receitas e despesas</a><a href="#transparencia">Licitações e contratos</a><a href="#transparencia">Servidores e folha</a>
+            <a href="#transparencia">Diárias e passagens</a><a href="#transparencia">Gestão fiscal (LRF)</a><a href="#transparencia">Verba de gabinete</a>
+            <a href="#transparencia">Estrutura e contatos</a><a href="#transparencia">Atividade legislativa</a><a href="#ouvidoria">e-SIC e LAI</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sessões -->
+<section class="sec" id="sessoes" aria-labelledby="ses-t">
+  <div class="w">
+    <div class="head">
+      <div><p class="k">Sessões plenárias</p><h2 id="ses-t" class="mid">O painel do plenário, na palma da mão.</h2></div>
+      <p class="lede">Transmissão, pauta, ata e o mesmo painel de votação que fica no plenário. Escolha um projeto e veja como cada vereador votou.</p>
+    </div>
+    <div class="ses">
+      <a class="player" href="#sessoes" aria-label="Assistir à 38ª Sessão Ordinária (demonstração)">
+        <img src="https://images.unsplash.com/photo-1780396269429-e20eaa1a1cd2?auto=format&fit=crop&w=1600&q=75" alt="" loading="lazy">
+        <span class="dot" style="align-self:flex-start;padding:.35rem .8rem;border-radius:999px;background:rgb(0 0 0/.35);font-size:.82rem">Ao vivo hoje às 18h</span>
+        <span class="pl" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+        <span><h3>38ª Sessão Ordinária</h3><p>Transmissão com intérprete de Libras e legendas automáticas</p></span>
+      </a>
+      <div class="board">
+        <div class="board-h">
+          <div><h3>Painel de votação</h3><small id="bInfo">Votação nominal de 02/12/2026</small></div>
+          <label class="sr-only" for="bSel">Escolha a votação</label>
+          <select id="bSel"></select>
+        </div>
+        <ul class="seats" id="seats"></ul>
+        <div class="tally" id="tally"></div>
+      </div>
+    </div>
+    <div class="pauta"><ul>
+      <li><b>PL 112/26</b><span>Cria o programa Calçada Acessível nos bairros centrais</span><span class="chip">1ª votação</span></li>
+      <li><b>PL 98/26</b><span>Institui a Semana Municipal da Pesca Artesanal</span><span class="chip">2ª votação</span></li>
+      <li><b>PLC 7/26</b><span>Atualiza o Código de Posturas para as feiras livres</span><span class="chip warn">Pedido de vista</span></li>
+      <li><b>REQ 341/26</b><span>Pede informações sobre o transporte escolar rural</span><span class="chip">Votação</span></li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- Legislação -->
+<section class="sec" id="legislacao" aria-labelledby="leg-t" style="padding-top:0">
+  <div class="w">
+    <div class="head">
+      <div><p class="k">Legislação municipal</p><h2 id="leg-t" class="mid">Toda lei da cidade, com o texto que vale hoje.</h2></div>
+      <p class="lede">Digite uma palavra, um número ou um assunto. Cada norma mostra o texto compilado, as alterações e a certidão digital.</p>
+    </div>
+    <div class="palette">
+      <div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr-only" for="q">Buscar na legislação</label><input type="search" id="q" placeholder="Ex.: IPTU, 1.298, saúde, plano diretor" autocomplete="off"><kbd>/</kbd></div>
+      <div class="pal-f">
+        <label class="sr-only" for="ft">Tipo</label><select id="ft"><option value="">Todos os tipos</option><option>Lei Ordinária</option><option>Lei Complementar</option><option>Decreto Legislativo</option><option>Resolução</option><option>Emenda à Lei Orgânica</option></select>
+        <label class="sr-only" for="fy">Ano</label><select id="fy"><option value="">Todos os anos</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2019</option></select>
+        <label class="sr-only" for="fs">Situação</label><select id="fs"><option value="">Qualquer situação</option><option>Em vigor</option><option>Alterada</option><option>Revogada</option></select>
+        <p id="lawCount" role="status" aria-live="polite"></p>
+      </div>
+      <ul class="laws" id="laws"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- Vereadores -->
+<section class="sec" id="vereadores" aria-labelledby="ver-t" style="padding-top:0">
+  <div class="w">
+    <div class="head">
+      <div><p class="k">Legislatura 2025–2028</p><h2 id="ver-t" class="mid">Quem representa você, e quanto trabalha.</h2></div>
+      <p class="lede">Presença, projetos, comissões e contato de cada gabinete. Os números mudam a cada sessão, sem ninguém precisar atualizar à mão.</p>
+    </div>
+    <div class="mesa" id="mesa"></div>
+    <div class="others" id="others"></div>
+  </div>
+</section>
+
+<!-- Carta de Serviços -->
+<section class="sec dark cs" id="carta" aria-labelledby="cs-t">
+  <div class="w">
+    <div class="head">
+      <div><p class="k">Carta de Serviços ao Cidadão</p><h2 id="cs-t" class="mid">O que a Câmara faz por você, e como pedir.</h2></div>
+      <p class="lede">Cada serviço mostra quem pode pedir, os documentos, o passo a passo, o prazo e onde ser atendido, como pede a Lei 13.460/2017.</p>
+    </div>
+    <div class="cs-top">
+      <label class="cs-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr-only">Buscar serviço</span><input id="csQ" type="search" placeholder="O que você precisa? Ex.: certidão, visita, tribuna" autocomplete="off"></label>
+      <div class="cs-mode" role="group" aria-label="Forma de atendimento">
+        <button type="button" data-mode="" aria-pressed="true">Todos</button>
+        <button type="button" data-mode="Digital" aria-pressed="false">Digital</button>
+        <button type="button" data-mode="Parcial" aria-pressed="false">Parcial</button>
+        <button type="button" data-mode="Presencial" aria-pressed="false">Presencial</button>
+      </div>
+    </div>
+    <div class="cs-cats" id="csCats" role="group" aria-label="Categorias"></div>
+    <div class="cs-wrap">
+      <ul class="cs-list" id="csList"></ul>
+      <article class="det" id="csDet" aria-live="polite"></article>
+    </div>
+    <div class="cs-foot"><span><b>14</b> serviços publicados</span><span><b>8</b> totalmente digitais</span><span>Satisfação média <b>4,7 de 5</b></span><span>Carta revisada em <b>01/12/2026</b></span></div>
+  </div>
+</section>
+
+<!-- Ouvidoria -->
+<section class="sec" id="ouvidoria" aria-labelledby="ouv-t">
+  <div class="w ouv">
+    <div>
+      <p class="k">Ouvidoria e e-SIC</p>
+      <h2 id="ouv-t" class="mid">Fale com a Câmara e acompanhe a resposta.</h2>
+      <p class="lede">Reclamações, sugestões, elogios e pedidos pela Lei de Acesso à Informação. O protocolo sai na hora.</p>
+      <ol class="ouv-steps">
+        <li><b>1</b><span>Escolha o tipo e escreva com suas palavras. Pode ser anônimo.</span></li>
+        <li><b>2</b><span>Guarde o protocolo. Com ele você acompanha o andamento.</span></li>
+        <li><b>3</b><span>A resposta chega em até 20 dias, prorrogáveis por mais 10, como manda a lei.</span></li>
+      </ol>
+    </div>
+    <form class="form" id="ouvForm" novalidate>
+      <fieldset style="border:0;margin:0;padding:0;min-width:0">
+        <legend class="sr-only">Tipo de manifestação</legend>
+        <div class="types">
+          <label><input type="radio" name="tipo" value="Reclamação" checked><span>Reclamação</span></label>
+          <label><input type="radio" name="tipo" value="Sugestão"><span>Sugestão</span></label>
+          <label><input type="radio" name="tipo" value="Elogio"><span>Elogio</span></label>
+          <label><input type="radio" name="tipo" value="Pedido de informação"><span>e-SIC</span></label>
+        </div>
+      </fieldset>
+      <label class="f">Assunto<input type="text" id="oAssunto" placeholder="Ex.: iluminação da Rua das Garças"></label>
+      <label class="f">Sua mensagem<textarea id="oMsg" placeholder="Conte o que aconteceu, onde e quando."></textarea></label>
+      <label class="chk"><input type="checkbox" id="anon"> Quero me manifestar de forma anônima</label>
+      <label class="f" id="emailWrap">E-mail para receber a resposta<input type="email" id="oEmail" placeholder="voce@exemplo.com"></label>
+      <button class="btn b-ink" type="submit">Enviar e gerar protocolo</button>
+      <p style="margin:0;font-size:.78rem;color:var(--mu)">Demonstração: neste modelo nada é enviado nem guardado.</p>
+      <div class="receipt" id="receipt" hidden></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<section class="sec mx" id="por-que" aria-labelledby="mx-t">
+  <div class="w">
+    <p class="k">Para quem está avaliando este modelo</p>
+    <h2 id="mx-t" class="mid">Por que uma câmara escolhe a MOVYXA em vez do portal gratuito.</h2>
+    <p class="lede">O Portal Modelo do Interlegis (Senado) é gratuito e é uma boa base. A diferença está em quem faz o trabalho: com ele, a câmara implanta, alimenta e corrige sozinha. Com a MOVYXA, o portal chega pronto, com a cara da cidade, e tem gente aqui do Rio cuidando dele com você.</p>
+    <div class="cmp"><table>
+      <thead><tr><th scope="col">O que importa</th><th scope="col">Portal Modelo gratuito</th><th scope="col">Portal MOVYXA</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Visual</th><td>Modelo padrão, igual ao de centenas de câmaras, com personalização limitada.</td><td>Identidade própria da cidade, vídeo, fotos reais e pensado primeiro para o celular.</td></tr>
+        <tr><th scope="row">Implantação</th><td>A equipe da câmara configura e migra o conteúdo, com cursos a distância.</td><td>Nós implantamos e migramos leis, atas e notícias do site antigo.</td></tr>
+        <tr><th scope="row">Suporte</th><td>Remoto, por chamados e comunidade, sem prazo garantido.</td><td>Suporte local no RJ, por WhatsApp e presencial, com prazo de resposta em contrato.</td></tr>
+        <tr><th scope="row">Nota no TCE</th><td>Possível de alcançar, mas depende de a equipe acompanhar a matriz sozinha.</td><td>Checklist mensal da matriz PNTP com a câmara, aviso de itens vencidos e relatório antes da avaliação.</td></tr>
+        <tr><th scope="row">Sessões</th><td>Vídeo, pauta e votação costumam ficar em lugares diferentes.</td><td>Ao vivo, pauta, ata e painel de votação nominal na mesma página.</td></tr>
+        <tr><th scope="row">Carta de Serviços</th><td>Página de texto, quando existe.</td><td>Catálogo interativo com busca, passo a passo, documentos, prazo e avaliação.</td></tr>
+        <tr><th scope="row">Acessibilidade</th><td>Atende o básico do eMAG.</td><td>Atalhos eMAG, alto contraste, ajuste de fonte, Libras e teste com leitor de tela.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Comparação geral, com base no que o Portal Modelo oferece publicamente. Já usa o SAPL? Mantemos a integração: as matérias e normas continuam saindo de lá.</p>
+    <div class="pillars">
+      <div class="pillar"><b>30 dias</b><h3>Do contrato ao ar</h3><p>Com migração do conteúdo do site atual e treinamento da equipe.</p></div>
+      <div class="pillar"><b>Local</b><h3>Suporte de quem está perto</h3><p>Atendimento no RJ, por WhatsApp e visita presencial quando precisar.</p></div>
+      <div class="pillar"><b>PNTP</b><h3>Feito para a avaliação do TCE</h3><p>Transparência montada item a item pela matriz oficial.</p></div>
+    </div>
+    <div class="cta">
+      <a class="btn b-lime" href="https://wa.me/5521968880839?text=Ol%C3%A1%2C%20MOVYXA!%20Vi%20o%20modelo%20de%20portal%20para%20c%C3%A2maras%20e%20quero%20uma%20apresenta%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar uma apresentação</a>
+      <a class="btn b-out" href="#top">Ver o portal de novo</a>
+    </div>
+  </div>
+</section>
+
+<footer class="ft" id="rodape">
+  <div class="w">
+    <div><h4>Câmara Municipal de Porto Esmeralda</h4><p style="margin:0">Praça da Matriz, 100, Centro<br>Porto Esmeralda, RJ<br>Segunda a sexta, das 9h às 17h</p></div>
+    <div><h4>A Câmara</h4><ul><li><a href="#vereadores">Vereadores</a></li><li><a href="#sessoes">Sessões</a></li><li><a href="#legislacao">Leis</a></li><li><a href="#como-funciona">Como uma lei nasce</a></li></ul></div>
+    <div><h4>Transparência</h4><ul><li><a href="#transparencia">Receitas e despesas</a></li><li><a href="#transparencia">Licitações e contratos</a></li><li><a href="#carta">Carta de Serviços</a></li><li><a href="#ouvidoria">e-SIC</a></li></ul></div>
+    <div><h4>Acessibilidade</h4><ul><li><a href="#conteudo">Ir para o conteúdo</a></li><li><a href="#rodape">Mapa do site</a></li><li><a href="#ouvidoria">Ouvidoria</a></li><li><a href="#por-que">Sobre este modelo</a></li></ul></div>
+    <div class="bot"><span>Câmara, cidade e pessoas fictícias. Modelo de demonstração criado pela MOVYXA.</span><span>Atualizado em 09/12/2026</span></div>
+  </div>
+</footer>
+
+<script src="../assets/base.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function norm(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function onView(el, fn) {
+    if (!("IntersectionObserver" in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.disconnect(); fn(); } }); }, { threshold: .3 });
+    io.observe(el);
+  }
+
+  // Acessibilidade
+  var fs = 1;
+  document.querySelectorAll("[data-fs]").forEach(function (b) { b.addEventListener("click", function () { var d = +b.dataset.fs; fs = d === 0 ? 1 : Math.min(1.3, Math.max(.9, fs + d * .1)); root.style.setProperty("--fs", fs.toFixed(2)); }); });
+  var hc = document.getElementById("hc");
+  hc.addEventListener("click", function () { hc.setAttribute("aria-pressed", String(root.classList.toggle("hc"))); });
+
+  // Contagem regressiva para as 18h
+  var cd = document.getElementById("countdown");
+  function tickCd() {
+    var n = new Date(), t = new Date(n); t.setHours(18, 0, 0, 0); if (t <= n) t.setDate(t.getDate() + 1);
+    var d = Math.floor((t - n) / 1000);
+    cd.querySelector("[data-h]").textContent = String(Math.floor(d / 3600)).padStart(2, "0");
+    cd.querySelector("[data-m]").textContent = String(Math.floor(d % 3600 / 60)).padStart(2, "0");
+    cd.querySelector("[data-s]").textContent = String(d % 60).padStart(2, "0");
+  }
+  tickCd(); setInterval(tickCd, 1000);
+
+  // Faixa de decisões
+  var feed = [["Aprovado", "Programa Escola em Obra, por 10 votos a 0"], ["Publicado", "Relatório de gestão fiscal do 2º quadrimestre"], ["Audiência", "Novo plano diretor ouviu moradores de 9 bairros"], ["Sancionada", "Lei do transporte escolar gratuito na zona rural"], ["Respondido", "214 pedidos de informação em 2026, todos no prazo"], ["Em pauta", "Calçada Acessível nos bairros centrais"]];
+  var tk = feed.map(function (f) { return "<span><b>" + f[0] + "</b>" + f[1] + "</span>"; }).join("");
+  document.getElementById("ticker").innerHTML = tk + tk.replace(/<span>/g, '<span aria-hidden="true">');
+
+  // Legislação
+  var laws = [
+    { n: "Lei Complementar nº 214/2026", t: "Lei Complementar", y: 2026, s: "Em vigor", a: "Tributos", e: "Atualiza a planta genérica de valores do IPTU e cria desconto de 10% para pagamento à vista." },
+    { n: "Lei nº 1.312/2026", t: "Lei Ordinária", y: 2026, s: "Em vigor", a: "Educação", e: "Cria o programa Escola em Obra, para reforma e manutenção das escolas municipais." },
+    { n: "Lei nº 1.298/2025", t: "Lei Ordinária", y: 2025, s: "Em vigor", a: "Transporte", e: "Garante transporte escolar gratuito para estudantes da zona rural e das ilhas." },
+    { n: "Lei Complementar nº 205/2025", t: "Lei Complementar", y: 2025, s: "Alterada", a: "Urbanismo", e: "Institui o Plano Diretor de Porto Esmeralda e define as zonas de proteção da orla." },
+    { n: "Resolução nº 41/2025", t: "Resolução", y: 2025, s: "Em vigor", a: "Câmara", e: "Aprova o novo Regimento Interno da Câmara Municipal, com votação nominal eletrônica." },
+    { n: "Lei nº 1.276/2025", t: "Lei Ordinária", y: 2025, s: "Em vigor", a: "Servidores", e: "Reajusta em 4,5% os vencimentos dos servidores do Poder Legislativo." },
+    { n: "Decreto Legislativo nº 12/2024", t: "Decreto Legislativo", y: 2024, s: "Em vigor", a: "Contas", e: "Aprova as contas do Prefeito referentes ao exercício de 2022, com parecer prévio do TCE." },
+    { n: "Lei nº 1.230/2024", t: "Lei Ordinária", y: 2024, s: "Em vigor", a: "Saúde", e: "Cria o programa Saúde na Comunidade, com atendimento itinerante nos distritos." },
+    { n: "Lei nº 1.188/2023", t: "Lei Ordinária", y: 2023, s: "Revogada", a: "Tributos", e: "Concedia isenção de IPTU para imóveis de interesse histórico. Revogada pela LC 214/2026." },
+    { n: "Emenda à Lei Orgânica nº 18/2023", t: "Emenda à Lei Orgânica", y: 2023, s: "Em vigor", a: "Câmara", e: "Torna obrigatória a transmissão ao vivo de todas as sessões e audiências públicas." },
+    { n: "Lei nº 1.150/2022", t: "Lei Ordinária", y: 2022, s: "Alterada", a: "Meio ambiente", e: "Regula a coleta seletiva e cria pontos de entrega voluntária de recicláveis." },
+    { n: "Lei nº 1.034/2019", t: "Lei Ordinária", y: 2019, s: "Em vigor", a: "Acessibilidade", e: "Institui a Política Municipal de Acessibilidade em prédios e calçadas públicas." }
+  ];
+  var list = document.getElementById("laws"), count = document.getElementById("lawCount");
+  var q = document.getElementById("q"), ft = document.getElementById("ft"), fy = document.getElementById("fy"), fsel = document.getElementById("fs");
+  function hl(text, term) {
+    var safe = esc(text); if (!term) return safe;
+    var nt = norm(safe), nq = norm(esc(term)), out = "", i = 0, k;
+    while ((k = nt.indexOf(nq, i)) > -1) { out += safe.slice(i, k) + "<mark>" + safe.slice(k, k + nq.length) + "</mark>"; i = k + nq.length; }
+    return out + safe.slice(i);
+  }
+  function abbr(t) { return { "Lei Ordinária": "LO", "Lei Complementar": "LC", "Decreto Legislativo": "DL", "Resolução": "RES", "Emenda à Lei Orgânica": "ELO" }[t]; }
+  function tagFor(s) { return s === "Em vigor" ? "ok" : s === "Alterada" ? "warn" : "no"; }
+  function render() {
+    var term = q.value.trim(), nq = norm(term).replace(/\./g, "");
+    var res = laws.filter(function (l) {
+      if (ft.value && l.t !== ft.value) return false;
+      if (fy.value && String(l.y) !== fy.value) return false;
+      if (fsel.value && l.s !== fsel.value) return false;
+      return !nq || norm(l.n + " " + l.e + " " + l.a).replace(/\./g, "").indexOf(nq) > -1;
+    });
+    count.textContent = res.length + (res.length === 1 ? " norma" : " normas") + (term ? " para “" + term + "”" : "");
+    if (!res.length) { list.innerHTML = '<li class="empty">Nenhuma norma com esses filtros. Tente outra palavra ou volte para "Todos os tipos".</li>'; return; }
+    list.innerHTML = res.map(function (l) {
+      return '<li class="law"><span class="ic" aria-hidden="true">' + abbr(l.t) + '</span><div><h3>' + hl(l.n, term) + '</h3><p>' + hl(l.e, term) + '</p><span class="chip ' + tagFor(l.s) + '">' + l.s + '</span> <span class="chip">' + esc(l.a) + '</span></div>' +
+        '<div class="acts"><a href="#legislacao">Texto compilado</a><a href="#legislacao">Certidão</a></div></li>';
+    }).join("");
+  }
+  [q, ft, fy, fsel].forEach(function (el) { el.addEventListener("input", render); });
+  render();
+  document.getElementById("busca").addEventListener("submit", function (e) { e.preventDefault(); q.value = document.getElementById("q-hero").value.trim(); render(); document.getElementById("legislacao").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
+  addEventListener("keydown", function (e) { if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); } });
+
+  // Vereadores
+  var U = function (id, w) { return "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + (w || 700) + "&q=75"; };
+  var mesa = [["Helena Marques", "Presidente", 100, 14, "1438761681033-6461ffad8d80"], ["Rogério Bastos", "Vice-presidente", 97, 9, "1500648767791-00dcc994a43e"], ["Patrícia Soares", "1ª Secretária", 98, 17, "1494790108377-be9c29b29330"], ["Juliano Freitas", "2º Secretário", 92, 6, "1507003211169-0a1dd7228f2d"]];
+  var oth = [["Marta Albuquerque", "Saúde e Assistência Social", 95, 21], ["Diego Carvalho", "Meio Ambiente", 89, 8], ["Sônia Ribeiro", "Pessoa com Deficiência", 100, 12], ["Fábio Neves", "Pesca e Agricultura", 94, 11], ["Luana Teixeira", "Juventude e Esporte", 96, 15], ["Carlos Menezes", "Transporte e Mobilidade", 91, 5], ["André Lopes", "Turismo", 97, 10]];
+  document.getElementById("mesa").innerHTML = mesa.map(function (v) {
+    return '<article class="vr"><img src="' + U(v[4]) + '" alt="Retrato ilustrativo de ' + v[0] + '" loading="lazy"><small>' + v[1] + '</small><h3>' + v[0] + '</h3><dl><div><dt>Presença</dt><dd>' + v[2] + '%</dd></div><div><dt>Projetos</dt><dd>' + v[3] + '</dd></div></dl></article>';
+  }).join("");
+  document.getElementById("others").innerHTML = oth.map(function (v) {
+    var ini = v[0].split(" ").map(function (p) { return p[0]; }).join("").slice(0, 2);
+    return '<div class="oth"><span class="av" aria-hidden="true">' + ini + '</span><span><b>' + v[0] + '</b><span>' + v[1] + '</span></span><em title="Presença">' + v[2] + '%</em></div>';
+  }).join("");
+
+  // Painel de votação
+  var names = mesa.map(function (m) { return m[0]; }).concat(oth.map(function (o) { return o[0]; }));
+  var votes = [
+    ["PL 105/26 · Escola em Obra", "02/12/2026", { 5: "a" }],
+    ["PLC 6/26 · Nova planta do IPTU", "02/12/2026", { 3: "n", 5: "n", 9: "n", 7: "a" }],
+    ["PL 77/26 · Taxa de eventos na orla", "25/11/2026", { 1: "n", 2: "n", 4: "n", 6: "n", 8: "n", 10: "n", 3: "a" }]
+  ];
+  var bSel = document.getElementById("bSel"), seats = document.getElementById("seats"), tally = document.getElementById("tally");
+  bSel.innerHTML = votes.map(function (v, i) { return '<option value="' + i + '">' + v[0] + "</option>"; }).join("");
+  function board(i, animate) {
+    var v = votes[i], c = { s: 0, n: 0, a: 0 };
+    document.getElementById("bInfo").textContent = "Votação nominal de " + v[1];
+    seats.innerHTML = names.map(function (n, j) { var x = v[2][j] || "s"; c[x]++; return '<li class="seat" data-final="' + x + '"' + (animate ? "" : ' data-v="' + x + '"') + '><i></i>' + n + '<em>' + { s: "Sim", n: "Não", a: "Abst." }[x] + "</em></li>"; }).join("");
+    var ok = c.s > c.n;
+    tally.innerHTML = '<span><b>' + c.s + '</b>sim</span><span><b>' + c.n + '</b>não</span><span><b>' + c.a + '</b>abst.</span><span class="res ' + (ok ? "ap" : "rj") + '">' + (ok ? "Aprovado" : "Rejeitado") + "</span>";
+    if (animate) seats.querySelectorAll(".seat").forEach(function (s, j) { setTimeout(function () { s.dataset.v = s.dataset.final; }, 90 * j); });
+  }
+  bSel.addEventListener("change", function () { board(+bSel.value, !reduce); });
+  board(0, false);
+  onView(seats, function () { if (!reduce) board(+bSel.value, true); });
+
+  // Painel de transparência
+  var months = [["jan", 52], ["fev", 61], ["mar", 70], ["abr", 66], ["mai", 74], ["jun", 69], ["jul", 78], ["ago", 72], ["set", 80], ["out", 76], ["nov", 84], ["dez", 58]];
+  var months25 = [["jan", 48], ["fev", 57], ["mar", 63], ["abr", 62], ["mai", 66], ["jun", 64], ["jul", 71], ["ago", 69], ["set", 70], ["out", 73], ["nov", 77], ["dez", 90]];
+  var chart = document.getElementById("chart"), consoleEl = document.getElementById("console");
+  function drawChart(m) { chart.innerHTML = m.map(function (x) { return '<div><i style="--h:' + x[1] + '"></i><span>' + x[0] + "</span></div>"; }).join(""); }
+  drawChart(months);
+  onView(consoleEl, function () { consoleEl.style.setProperty("--g", 1); chart.style.setProperty("--g", 1); });
+  if (reduce || !("IntersectionObserver" in window)) { consoleEl.style.setProperty("--g", 1); chart.style.setProperty("--g", 1); }
+  consoleEl.querySelector("[role=tablist]").addEventListener("tabchange", function (e) {
+    var y25 = e.detail === 1;
+    drawChart(y25 ? months25 : months);
+    document.getElementById("k1").textContent = y25 ? "11,96" : "8,42";
+    document.getElementById("k2").textContent = y25 ? "3,3%" : "3,1%";
+    document.getElementById("k3").textContent = y25 ? "287" : "214";
+  });
+
+  // Carta de Serviços
+  var G = {
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    pen: '<path d="M4 20h4L20 8l-4-4L4 16z"/><path d="m14 6 4 4"/>',
+    cert: '<path d="M6 3h12v12H6z"/><path d="M9 7h6M9 10h4"/><circle cx="12" cy="18" r="3"/><path d="m10.5 20.5-.5 2.5 2-1 2 1-.5-2.5"/>',
+    map: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
+    star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+    cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    box: '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+    scale: '<path d="M12 3v18M5 21h14M6 7h12"/><path d="m6 7-3 6a3 3 0 0 0 6 0zM18 7l-3 6a3 3 0 0 0 6 0z"/>',
+    eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    kid: '<circle cx="12" cy="6" r="3"/><path d="M8 21v-6l-2-4h12l-2 4v6"/>',
+    hall: '<path d="M3 21h18M5 21V10M19 21V10M9 21v-7h6v7M2 10l10-6 10 6"/>',
+    vote: '<rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V4h8v6M10 7h4"/>'
+  };
+  var S = [
+    { id: "esic", n: "Pedir informação pública (e-SIC)", c: "Transparência", g: "info", m: "Digital", q: "Qualquer pessoa, sem precisar justificar o pedido.", p: "Até 20 dias", pd: 20, cost: "Gratuito", wait: "Sem fila",
+      st: [["Acesse o e-SIC no portal", "Ou vá ao atendimento no térreo"], ["Descreva a informação que procura", "Quanto mais específico, mais rápida a resposta"], ["Receba o número de protocolo", "Acompanhe o andamento por ele"], ["Receba a resposta por e-mail", "Se negarem, você pode recorrer em 10 dias"]],
+      d: ["Nome e e-mail (ou pedido anônimo pelo formulário)"], ch: ["Portal da Câmara, 24 horas", "Atendimento presencial, seg. a sex., 9h às 17h"] },
+    { id: "ouv", n: "Registrar reclamação, sugestão ou elogio", c: "Participação", g: "chat", m: "Digital", q: "Qualquer cidadão, inclusive de forma anônima.", p: "Até 30 dias", pd: 30, cost: "Gratuito", wait: "Sem fila",
+      st: [["Escolha o tipo de manifestação", "Reclamação, sugestão, elogio ou denúncia"], ["Escreva o que aconteceu", "Pode anexar fotos e documentos"], ["Guarde o protocolo", "A Ouvidoria encaminha ao setor responsável"], ["Avalie a resposta", "Sua nota ajuda a melhorar o serviço"]],
+      d: ["Nenhum documento obrigatório"], ch: ["Formulário da Ouvidoria no portal", "WhatsApp da Ouvidoria", "Presencial na sala da Ouvidoria"] },
+    { id: "tribuna", n: "Falar na Tribuna Livre", c: "Participação", g: "mic", m: "Parcial", q: "Moradores e entidades da cidade, com inscrição prévia.", p: "Próxima sessão com vaga", pd: 10, cost: "Gratuito", wait: "2 vagas por sessão",
+      st: [["Faça a inscrição pelo portal", "Até 5 dias antes da sessão"], ["Informe o tema da sua fala", "Precisa ser de interesse público"], ["Receba a confirmação da data", "Por e-mail e WhatsApp"], ["Use a palavra por até 10 minutos", "A fala é transmitida ao vivo"]],
+      d: ["Documento de identidade com foto", "Comprovante de residência no município", "Estatuto e ata, se falar por uma entidade"], ch: ["Inscrição no portal", "Comparecimento ao plenário no dia"] },
+    { id: "popular", n: "Propor um projeto de lei de iniciativa popular", c: "Participação", g: "pen", m: "Digital", q: "Eleitores do município, com apoio de 5% do eleitorado.", p: "Coleta em até 180 dias", pd: 180, cost: "Gratuito", wait: "Não se aplica",
+      st: [["Escreva a proposta com ajuda da Procuradoria", "A Câmara orienta a redação"], ["Publique para coletar assinaturas", "Assinatura eletrônica com gov.br"], ["Atinja o número mínimo de apoios", "O contador aparece em tempo real"], ["O projeto é protocolado", "E segue a tramitação normal"]],
+      d: ["Conta gov.br nível prata ou ouro", "Título de eleitor do município"], ch: ["Portal da Câmara", "Apoio presencial na Procuradoria"] },
+    { id: "certidao", n: "Emitir certidão de lei ou ato", c: "Documentos", g: "cert", m: "Digital", q: "Qualquer pessoa ou empresa.", p: "Na hora", pd: 1, cost: "Gratuito", wait: "Sem fila",
+      st: [["Busque a norma na Legislação", "Por número, ano ou assunto"], ["Clique em Emitir certidão", "Escolha: texto original ou compilado"], ["Baixe o PDF com código de verificação", "Qualquer órgão confere a autenticidade"]],
+      d: ["Número ou assunto da norma"], ch: ["Portal da Câmara, 24 horas"] },
+    { id: "tramitacao", n: "Acompanhar um projeto de lei", c: "Transparência", g: "eye", m: "Digital", q: "Qualquer pessoa.", p: "Avisos em tempo real", pd: 1, cost: "Gratuito", wait: "Sem fila",
+      st: [["Encontre o projeto pelo número ou tema", ""], ["Toque em Seguir este projeto", "Informe seu e-mail ou WhatsApp"], ["Receba um aviso a cada etapa", "Comissões, votações e sanção"]],
+      d: ["E-mail ou WhatsApp para os avisos"], ch: ["Portal da Câmara"] },
+    { id: "audiencia", n: "Participar de audiência pública", c: "Participação", g: "hall", m: "Parcial", q: "Qualquer pessoa interessada no tema.", p: "Conforme calendário", pd: 15, cost: "Gratuito", wait: "Lugares por ordem de chegada",
+      st: [["Veja o calendário de audiências", "Publicado com 10 dias de antecedência"], ["Inscreva-se para falar", "Online ou na hora, no local"], ["Participe presencialmente ou pela transmissão", "Perguntas também pelo chat"], ["Leia o relatório final", "Publicado em até 15 dias"]],
+      d: ["Documento com foto, se for falar presencialmente"], ch: ["Plenário da Câmara", "Transmissão ao vivo no portal"] },
+    { id: "visita", n: "Agendar visita guiada para escolas", c: "Educação", g: "kid", m: "Digital", q: "Escolas públicas e particulares e grupos organizados.", p: "Resposta em até 5 dias", pd: 5, cost: "Gratuito", wait: "Turmas de até 40 pessoas",
+      st: [["Escolha a data no calendário", "Terças e quintas, manhã ou tarde"], ["Informe a turma e o responsável", ""], ["Receba a confirmação", "Com o roteiro da visita"], ["Visite o plenário e simule uma sessão", "Os alunos votam um projeto fictício"]],
+      d: ["Ofício da escola", "Lista de alunos e acompanhantes"], ch: ["Portal da Câmara", "Escola do Legislativo, por telefone"] },
+    { id: "mirim", n: "Inscrever-se na Câmara Mirim", c: "Educação", g: "vote", m: "Parcial", q: "Estudantes do 6º ao 9º ano da rede municipal.", p: "Inscrições em março", pd: 30, cost: "Gratuito", wait: "11 vagas por ano",
+      st: [["A escola indica os candidatos", ""], ["Os alunos fazem campanha na escola", "Com material de apoio da Câmara"], ["Eleição com urna eletrônica", "Em parceria com a Justiça Eleitoral"], ["Posse e sessões mensais", "Os projetos aprovados vão aos vereadores"]],
+      d: ["Autorização dos responsáveis", "Declaração de matrícula"], ch: ["Secretaria da escola", "Escola do Legislativo"] },
+    { id: "plenario", n: "Solicitar uso do plenário para evento", c: "Espaços", g: "cal", m: "Parcial", q: "Entidades sem fins lucrativos e órgãos públicos.", p: "Resposta em até 10 dias", pd: 10, cost: "Gratuito", wait: "Conforme agenda",
+      st: [["Confira as datas livres", "Na agenda pública do plenário"], ["Envie o pedido com a programação", ""], ["A Mesa Diretora analisa", ""], ["Assine o termo de uso", "Na vistoria antes do evento"]],
+      d: ["Ofício da entidade", "CNPJ e estatuto", "Programação do evento"], ch: ["Portal da Câmara", "Protocolo geral"] },
+    { id: "protocolo", n: "Protocolar documento", c: "Documentos", g: "box", m: "Digital", q: "Qualquer pessoa, empresa ou órgão.", p: "Na hora", pd: 1, cost: "Gratuito", wait: "Sem fila",
+      st: [["Envie o arquivo em PDF", "Ou entregue no protocolo, no térreo"], ["Receba o número do protocolo", "Com data e hora do recebimento"], ["Acompanhe o encaminhamento", "Pelo mesmo número"]],
+      d: ["Documento em PDF", "Identificação de quem protocola"], ch: ["Protocolo digital no portal", "Protocolo presencial, 9h às 17h"] },
+    { id: "procon", n: "Atendimento do Procon da Câmara", c: "Direitos", g: "scale", m: "Presencial", q: "Consumidores moradores do município.", p: "Atendimento no dia", pd: 3, cost: "Gratuito", wait: "Até 30 minutos",
+      st: [["Retire a senha na recepção", "Ou agende pelo portal"], ["Explique o problema ao atendente", "Leve notas fiscais e contratos"], ["A empresa é notificada", "Prazo de 10 dias para responder"], ["Audiência de conciliação, se precisar", ""]],
+      d: ["Documento com foto e CPF", "Nota fiscal, contrato ou comprovante", "Comprovante de residência"], ch: ["Sala do Procon, térreo da Câmara", "Agendamento no portal"] },
+    { id: "homenagem", n: "Indicar alguém para homenagem", c: "Participação", g: "star", m: "Digital", q: "Qualquer cidadão pode sugerir; um vereador apresenta.", p: "Análise em até 30 dias", pd: 30, cost: "Gratuito", wait: "Não se aplica",
+      st: [["Conte quem é a pessoa e o que fez", ""], ["Escolha um vereador para apresentar", "Ou deixe a Mesa encaminhar"], ["A proposta é votada em plenário", ""], ["A entrega acontece em sessão solene", ""]],
+      d: ["Breve biografia do homenageado"], ch: ["Portal da Câmara", "Gabinete de qualquer vereador"] },
+    { id: "mapa", n: "Encontrar o gabinete do seu vereador", c: "Espaços", g: "map", m: "Presencial", q: "Qualquer pessoa.", p: "Atendimento no dia", pd: 2, cost: "Gratuito", wait: "Conforme agenda do gabinete",
+      st: [["Escolha o vereador", "Veja horários de atendimento"], ["Siga o mapa do prédio", "Gabinetes no 1º e 2º andares"], ["Seja atendido pela equipe", "Ou agende um horário"]],
+      d: ["Documento com foto na portaria"], ch: ["Prédio da Câmara, Praça da Matriz", "Telefone de cada gabinete"] }
+  ];
+
+  var csMode = "", csCat = "", csSel = "esic";
+  var cats = ["Participação", "Transparência", "Documentos", "Educação", "Espaços", "Direitos"];
+  var catsEl = document.getElementById("csCats"), listEl = document.getElementById("csList"), det = document.getElementById("csDet"), csQ = document.getElementById("csQ");
+  function modeCls(m) { return m === "Digital" ? "m-dig" : m === "Parcial" ? "m-par" : "m-pre"; }
+  function svg(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + G[k] + "</svg>"; }
+  catsEl.innerHTML = '<button type="button" data-cat="" aria-pressed="true">Todas <small>' + S.length + '</small></button>' + cats.map(function (c) { return '<button type="button" data-cat="' + c + '" aria-pressed="false">' + c + ' <small>' + S.filter(function (s) { return s.c === c; }).length + "</small></button>"; }).join("");
+  catsEl.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; csCat = b.dataset.cat; catsEl.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); csList(); });
+  document.querySelectorAll("[data-mode]").forEach(function (b) { b.addEventListener("click", function () { csMode = b.dataset.mode; document.querySelectorAll("[data-mode]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); csList(); }); });
+  csQ.addEventListener("input", csList);
+  function csList() {
+    var t = norm(csQ.value.trim());
+    var res = S.filter(function (s) { return (!csMode || s.m === csMode) && (!csCat || s.c === csCat) && (!t || norm(s.n + " " + s.c + " " + s.q).indexOf(t) > -1); });
+    if (!res.length) { listEl.innerHTML = '<li class="cs-empty">Nenhum serviço encontrado. Tente outra palavra ou escolha "Todas".</li>'; return; }
+    listEl.innerHTML = res.map(function (s) { return '<li><button type="button" class="svc" data-id="' + s.id + '" aria-current="' + (s.id === csSel) + '"><span class="gl">' + svg(s.g) + '</span><span><b>' + s.n + '</b><span class="d">' + s.c + " · " + s.p + '</span></span><span class="mode ' + modeCls(s.m) + '">' + s.m + "</span></button></li>"; }).join("");
+  }
+  listEl.addEventListener("click", function (e) {
+    var b = e.target.closest(".svc"); if (!b) return;
+    csSel = b.dataset.id; listEl.querySelectorAll(".svc").forEach(function (x) { x.setAttribute("aria-current", String(x === b)); });
+    csShow();
+    if (matchMedia("(max-width: 960px)").matches) det.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  });
+  function csShow() {
+    var s = S.filter(function (x) { return x.id === csSel; })[0];
+    var gp = Math.max(.04, 1 - Math.log(s.pd) / Math.log(200));
+    det.classList.remove("anim"); void det.offsetWidth; det.classList.add("anim");
+    det.innerHTML =
+      '<div class="det-hd"><div><span class="mode ' + modeCls(s.m) + '">Atendimento ' + s.m.toLowerCase() + '</span><h3>' + s.n + '</h3><p><b style="color:#fff">Quem pode pedir:</b> ' + s.q + '</p></div>' +
+      '<svg class="det-art" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="ga" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#5fd3c0"/><stop offset="1" stop-color="#d8b46a"/></linearGradient></defs><circle cx="60" cy="60" r="54" fill="none" stroke="rgb(95 211 192/.18)"/><g class="orb"><circle cx="60" cy="60" r="44" fill="none" stroke="url(#ga)" stroke-width="1.5" stroke-dasharray="4 7"/><circle cx="104" cy="60" r="4" fill="#d8b46a"/><circle cx="16" cy="60" r="2.5" fill="#5fd3c0"/></g><circle cx="60" cy="60" r="30" fill="rgb(95 211 192/.12)" stroke="rgb(95 211 192/.5)"/><g transform="translate(42 42) scale(1.5)" color="#c6f1e8"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + G[s.g] + "</svg></g></svg></div>" +
+      '<div class="det-stats"><div><small>Prazo</small><b>' + s.p + '</b><div class="tbar"><i style="transform:scaleX(' + gp.toFixed(2) + ')"></i></div></div><div><small>Custo</small><b>' + s.cost + '</b></div><div><small>Espera</small><b>' + s.wait + "</b></div></div>" +
+      '<div class="det-body"><div><h4>Passo a passo</h4><ol class="flow">' + s.st.map(function (x, i) { return "<li><b>" + (i + 1) + "</b><span>" + x[0] + (x[1] ? "<em>" + x[1] + "</em>" : "") + "</span></li>"; }).join("") + "</ol></div>" +
+      '<div class="two"><div><h4>Documentos necessários</h4><ul class="docs">' + s.d.map(function (x) { return '<li><label><input type="checkbox"><span>' + x + "</span></label></li>"; }).join("") + '</ul><p class="docs-prog" data-prog>Marque o que você já tem: 0 de ' + s.d.length + '</p></div>' +
+      '<div><h4>Onde ser atendido</h4><ul class="chan">' + s.ch.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div></div></div>" +
+      '<div class="det-ft"><div class="rate" role="group" aria-label="Avalie este serviço"><span>Este serviço foi útil?</span>' + ["😞", "🙁", "😐", "🙂", "😄"].map(function (e, i) { return '<button type="button" aria-pressed="false" aria-label="Nota ' + (i + 1) + ' de 5">' + e + "</button>"; }).join("") +
+      '</div><a class="btn b-sea" href="' + (s.id === "esic" || s.id === "ouv" ? "#ouvidoria" : "#carta") + '">' + (s.m === "Presencial" ? "Ver endereço e horários" : "Iniciar o serviço") + "</a></div>";
+    var boxes = det.querySelectorAll(".docs input"), prog = det.querySelector("[data-prog]");
+    boxes.forEach(function (bx) { bx.addEventListener("change", function () { var n = det.querySelectorAll(".docs input:checked").length; prog.textContent = n === boxes.length ? "Tudo pronto. Você já pode iniciar o serviço." : "Marque o que você já tem: " + n + " de " + boxes.length; }); });
+    det.querySelectorAll(".rate button").forEach(function (b, i, all) { b.addEventListener("click", function () { all.forEach(function (x, j) { x.setAttribute("aria-pressed", String(j === i)); }); det.querySelector(".rate span").textContent = "Obrigado pela avaliação."; }); });
+  }
+  csList(); csShow();
+
+  // Ouvidoria (demonstração: nada é enviado)
+  var form = document.getElementById("ouvForm"), anon = document.getElementById("anon"), emailWrap = document.getElementById("emailWrap"), rec = document.getElementById("receipt");
+  anon.addEventListener("change", function () { emailWrap.hidden = anon.checked; });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var a = document.getElementById("oAssunto"), m = document.getElementById("oMsg");
+    if (!a.value.trim()) { a.setCustomValidity("Escreva o assunto."); a.reportValidity(); a.setCustomValidity(""); return; }
+    if (!m.value.trim()) { m.setCustomValidity("Escreva sua mensagem."); m.reportValidity(); m.setCustomValidity(""); return; }
+    var tipo = form.querySelector("input[name=tipo]:checked").value;
+    var prot = "2026." + String(Math.floor(1000 + Math.random() * 9000)) + "-" + (tipo === "Pedido de informação" ? "SIC" : "OUV");
+    rec.innerHTML = "<strong>Recebido.</strong> " + tipo + " registrada com o protocolo <b>" + prot + "</b>. Prazo de resposta: até 20 dias.<br><small>Demonstração: no portal da câmara, a mensagem iria para a Ouvidoria.</small>";
+    rec.hidden = false; rec.setAttribute("role", "status");
+    form.querySelector("button[type=submit]").textContent = "Enviar outra manifestação";
+    a.value = ""; m.value = "";
+  });
+
+  // História presa à rolagem
+  var story = document.getElementById("como-funciona"), scs = [].slice.call(story.querySelectorAll(".sc")), panes = [].slice.call(story.querySelectorAll(".pane")), idx = [].slice.call(story.querySelectorAll("#sIdx button")), prog = document.getElementById("sProg");
+  function loadVid(i) { var v = scs[i] && scs[i].querySelector("video[data-lazy]"); if (v && !v.src) { v.src = v.dataset.lazy; } return v; }
+  if (reduce) { root.classList.add("no-motion"); panes.forEach(function (p) { p.classList.add("on"); p.style.position = "relative"; p.style.transform = "none"; p.style.marginBottom = "3rem"; }); return; }
+  var cur = -1;
+  function setScene(i) {
+    if (i === cur) return; cur = i;
+    scs.forEach(function (s, j) { s.classList.toggle("on", j === i); var v = s.querySelector("video"); if (v && j !== i && !v.paused) v.pause(); });
+    panes.forEach(function (p, j) { p.classList.toggle("on", j === i); });
+    idx.forEach(function (b, j) { b.setAttribute("aria-current", String(j === i)); });
+    var v = loadVid(i); if (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    loadVid(i + 1);
+  }
+  idx.forEach(function (b, j) { b.addEventListener("click", function () { var total = story.offsetHeight - innerHeight; scrollTo({ top: story.offsetTop + total * (j + .5) / scs.length, behavior: "smooth" }); }); });
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var r = story.getBoundingClientRect(), total = r.height - innerHeight, p = Math.min(1, Math.max(0, -r.top / total));
+    var f = p * scs.length, i = Math.min(scs.length - 1, Math.floor(f)), local = Math.min(1, f - i);
+    if (r.top < innerHeight * 1.5 && r.bottom > -innerHeight) setScene(i);
+    var z = scs[i].dataset.z.split(",").map(Number); scs[i].firstElementChild.style.setProperty("--z", (z[0] + (z[1] - z[0]) * local).toFixed(4));
+    prog.style.setProperty("--p", p.toFixed(4));
+  }
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update);
+  update();
+})();
+</script>
+<div vw class="enabled"><div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div></div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+<script>addEventListener("load",function(){if(window.VLibras)new window.VLibras.Widget("https://vlibras.gov.br/app");});</script>
+</body>
+</html>

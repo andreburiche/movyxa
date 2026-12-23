@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Varanda do Mar · Hotel boutique</title>
+<meta name="description" content="Modelo de site MOVYXA para hotéis e pousadas: abertura em tela cheia com troca de suítes, reserva com datas, suítes empilhadas na rolagem, experiências e avaliações.">
+<meta name="theme-color" content="#1b130e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/base.css">
+<script>document.documentElement.className+=" js"</script>
+<style>
+:root{--cream:#f4ede3;--paper:#fbf7f1;--clay:#c06a40;--clay2:#a5552f;--olive:#3f4a33;--ink:#231a14;--muted:#7a6c60;--line:rgb(35 26 20/.12);--glass:rgb(28 20 15/.42);--gl:rgb(255 255 255/.18);--ease:cubic-bezier(.22,1,.36,1)}
+body{font-family:Jost,system-ui,sans-serif;background:var(--cream);color:var(--ink)}
+.pf{font-family:"Playfair Display",Georgia,serif;font-weight:400;letter-spacing:-.015em}
+.pf em{font-style:italic;color:#f0b78f}
+.lt .pf em,.pf.lt em{color:var(--clay)}
+.k{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:500}
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:60;color:#fff;transition:background .4s,color .4s,box-shadow .4s}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;min-height:78px;gap:1rem;width:min(1360px,100% - 2.5rem)}
+.hd.is-scrolled{background:rgb(251 247 241/.9);color:var(--ink);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.logo{text-decoration:none;display:grid;line-height:1}
+.logo b{font-family:"Playfair Display",serif;font-weight:500;font-size:1.4rem}.logo small{font-size:.58rem;letter-spacing:.34em;text-transform:uppercase;opacity:.75;margin-top:.3rem}
+.nav{display:flex;gap:2.2rem;font-size:.92rem}.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.8rem 1.5rem;border-radius:999px;background:var(--clay);color:#fff;text-decoration:none;font-weight:500;font-size:.92rem;border:0;cursor:pointer;transition:background .3s,transform .35s var(--ease)}
+.btn:hover{background:var(--clay2);transform:translateY(-2px)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.btn.line:hover{background:var(--ink);color:#fff;box-shadow:none}
+.menu-btn{display:none;background:none;border:0;box-shadow:inset 0 0 0 1px currentColor;color:inherit;border-radius:999px;min-height:44px;padding:0 1.1rem;font-weight:500}
+@media (max-width:900px){.nav,.hd .btn{display:none}.menu-btn{display:block}
+ .nav.is-open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--paper);color:var(--ink);padding:.6rem 1.25rem 1.4rem;gap:0;font-family:"Playfair Display",serif;font-size:1.6rem;box-shadow:0 1px 0 var(--line)}
+ .nav.is-open a{padding:.7rem 0}}
+
+/* ===== Abertura em tela cheia com troca de cenas ===== */
+.hero{position:relative;min-height:100svh;color:#fff;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:#1b130e}
+.bg{position:absolute;inset:0;z-index:-2}
+.bg>div{position:absolute;inset:0;opacity:0;transition:opacity 1.4s var(--ease)}
+.bg>div.on{opacity:1}
+.bg img,.bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 9s linear}
+.bg>div.on img,.bg>div.on video{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgb(27 19 14/.88),rgb(27 19 14/.15) 55%,rgb(27 19 14/.35)),linear-gradient(90deg,rgb(27 19 14/.45),transparent 60%)}
+.hero .wrap{width:min(1360px,100% - 2.5rem);padding:9rem 0 2rem;display:grid;gap:2rem;align-items:end}
+@media (min-width:1000px){.hero .wrap{grid-template-columns:1.25fr .9fr;gap:3rem}}
+.hero .k{color:#f0b78f}
+.hero h1{font-size:clamp(3rem,6vw,6.2rem);line-height:.96;margin:1rem 0 1.2rem;max-width:13ch;transition:opacity .5s,transform .8s var(--ease)}
+.hero h1.swap{opacity:0;transform:translateY(14px)}
+.hero p{max-width:44ch;color:rgb(255 255 255/.82);line-height:1.7;font-size:1.05rem;margin:0}
+.book{padding:1.3rem;border-radius:24px;background:var(--glass);border:1px solid var(--gl);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);display:grid;gap:.7rem}
+.book h2{margin:0 0 .2rem;font-size:1.5rem}
+.book .row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.book label{display:grid;gap:.3rem;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:rgb(255 255 255/.7);min-width:0}
+.book input,.book select{min-height:50px;border-radius:14px;border:1px solid var(--gl);background:rgb(255 255 255/.08);color:#fff;padding:.7rem .9rem;font-size:1rem;width:100%;letter-spacing:0;text-transform:none}
+.book select option{color:#111}
+.book input:focus,.book select:focus{outline:none;border-color:#f0b78f}
+.book .tot{display:flex;justify-content:space-between;align-items:baseline;font-size:.85rem;color:rgb(255 255 255/.75)}
+.book .tot b{font-family:"Playfair Display",serif;font-weight:500;font-size:1.4rem;color:#fff}
+/* faixa de cenas */
+.strip{width:min(1360px,100% - 2.5rem);margin:0 auto;padding:1.4rem 0 1.8rem;display:flex;align-items:center;gap:1rem;border-top:1px solid rgb(255 255 255/.16)}
+.thumbs{display:flex;gap:.6rem;overflow-x:auto;scrollbar-width:none;flex:1}
+.thumb{all:unset;cursor:pointer;flex:0 0 auto;display:flex;align-items:center;gap:.75rem;padding:.4rem .9rem .4rem .4rem;border-radius:16px;border:1px solid transparent;transition:background .3s,border-color .3s;color:rgb(255 255 255/.7);position:relative;overflow:hidden}
+.thumb img{width:64px;height:48px;border-radius:11px;object-fit:cover}
+.thumb small{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.thumb strong{font-weight:500;font-size:.92rem;white-space:nowrap}
+.thumb[aria-pressed=true]{background:rgb(255 255 255/.1);border-color:var(--gl);color:#fff}
+.thumb .bar{position:absolute;left:.9rem;right:.9rem;bottom:.2rem;height:2px;background:rgb(255 255 255/.15);border-radius:2px;overflow:hidden;opacity:0}
+.thumb[aria-pressed=true] .bar{opacity:1}
+.thumb .bar i{position:absolute;inset:0;background:#f0b78f;transform-origin:left;transform:scaleX(0)}
+.thumb[aria-pressed=true] .bar i{animation:fill 7s linear forwards}
+.paused .thumb .bar i{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+.score{display:flex;align-items:center;gap:.7rem;flex-shrink:0;font-size:.82rem;color:rgb(255 255 255/.75)}
+.score b{font-family:"Playfair Display",serif;font-size:1.9rem;font-weight:500;color:#fff}
+@media (max-width:999px){.score{display:none}.book{order:2}}
+@media (max-width:600px){.hero .wrap{padding-top:7.5rem}.hero h1{font-size:clamp(2.7rem,12vw,3.6rem)}.thumb strong{font-size:.85rem}.thumb img{width:52px;height:40px}}
+
+/* ===== seções ===== */
+section{scroll-margin-top:84px}
+.sec{padding:clamp(5rem,11vw,9rem) 0}
+.wide{width:min(1360px,100% - 2.5rem);margin-inline:auto}
+.h2{font-size:clamp(2.5rem,5.6vw,4.6rem);line-height:1.02;margin:.9rem 0 1rem}
+.lead{color:var(--muted);line-height:1.75;max-width:50ch;font-size:1.04rem}
+.manifest{display:grid;gap:2.5rem;align-items:end}
+@media (min-width:960px){.manifest{grid-template-columns:1.4fr 1fr;gap:5rem}}
+.manifest p.big{font-family:"Playfair Display",serif;font-size:clamp(1.9rem,3.8vw,3.2rem);line-height:1.18;margin:0}
+.manifest p.big span{color:#b4a698}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.facts div{background:var(--cream);padding:1.3rem}
+.facts b{display:block;font-family:"Playfair Display",serif;font-weight:500;font-size:2.2rem;line-height:1}
+.facts span{font-size:.82rem;color:var(--muted)}
+/* suítes empilhadas */
+.stack{display:grid;gap:1.5rem;margin-top:3rem}
+.suite{position:sticky;top:calc(96px + var(--i)*18px);border-radius:32px;overflow:hidden;min-height:min(78svh,720px);color:#fff;isolation:isolate;display:flex;align-items:flex-end;box-shadow:0 -20px 50px -30px rgb(0 0 0/.45)}
+.suite>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.suite::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgb(27 19 14/.9),rgb(27 19 14/.05) 60%)}
+.suite .in{width:100%;padding:clamp(1.4rem,4vw,3rem);display:grid;gap:1.2rem;align-items:end}
+@media (min-width:900px){.suite .in{grid-template-columns:1.3fr 1fr}}
+.suite .k{color:#f0b78f}
+.suite h3{font-size:clamp(2.4rem,5vw,4.4rem);margin:.5rem 0 .6rem;line-height:1}
+.suite p{margin:0;color:rgb(255 255 255/.8);line-height:1.65;max-width:44ch}
+.card{padding:1.2rem;border-radius:22px;background:var(--glass);border:1px solid var(--gl);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:grid;gap:.9rem}
+.amen{display:flex;flex-wrap:wrap;gap:.4rem}.amen span{padding:.35rem .8rem;border-radius:999px;background:rgb(255 255 255/.1);font-size:.8rem}
+.from{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.from b{font-family:"Playfair Display",serif;font-weight:500;font-size:2rem}.from small{color:rgb(255 255 255/.7)}
+/* experiências em tela cheia */
+.exp{position:relative;isolation:isolate;color:#fff;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.exp>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.exp::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgb(63 74 51/.95),rgb(63 74 51/.25) 60%,rgb(63 74 51/.1))}
+.exp .wide{padding:6rem 0 3rem}
+.exp .k{color:#e5d3ad}
+.exps{display:grid;gap:1px;margin-top:2.5rem;background:rgb(255 255 255/.18);border-radius:24px;overflow:hidden}
+@media (min-width:860px){.exps{grid-template-columns:repeat(4,1fr)}}
+.exps article{padding:1.6rem;background:rgb(40 48 32/.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .3s}
+.exps article:hover{background:rgb(40 48 32/.8)}
+.exps .n{font-family:"Playfair Display",serif;font-style:italic;font-size:1.6rem;color:#f0b78f}
+.exps h3{margin:.5rem 0 .4rem;font-weight:500;font-size:1.15rem}.exps p{margin:0;font-size:.92rem;line-height:1.6;color:rgb(255 255 255/.75)}
+/* avaliações */
+.rev{display:grid;gap:3rem;align-items:center}
+@media (min-width:960px){.rev{grid-template-columns:.8fr 1.2fr;gap:5rem}}
+.score2 b{display:block;font-family:"Playfair Display",serif;font-weight:400;font-size:clamp(5rem,12vw,9rem);line-height:.9}
+.score2 .stars{color:var(--clay);letter-spacing:.2em;font-size:1.2rem;margin:.6rem 0}
+.quote{position:relative;min-height:16rem}
+.quote figure{margin:0;position:absolute;inset:0;opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.quote figure.on{opacity:1;transform:none;position:relative}
+.quote blockquote{margin:0;font-family:"Playfair Display",serif;font-size:clamp(1.6rem,3.2vw,2.5rem);line-height:1.25}
+.quote figcaption{margin-top:1.2rem;color:var(--muted);font-size:.9rem}
+.dots{display:flex;gap:.5rem;margin-top:1.8rem}
+.dots button{width:44px;height:44px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px var(--line);background:transparent;cursor:pointer;display:grid;place-items:center}
+.dots button::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots button[aria-pressed=true]::after{background:var(--clay)}
+/* reserva final */
+.final{position:relative;isolation:isolate;color:#fff;border-radius:36px;overflow:hidden;padding:clamp(2.5rem,8vw,6rem) clamp(1.4rem,5vw,4rem);text-align:center}
+.final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.final::after{content:"";position:absolute;inset:0;z-index:-1;background:rgb(27 19 14/.55)}
+.final .lead{color:rgb(255 255 255/.85);margin:0 auto 2rem}
+footer{padding:3rem 0 6.5rem;color:var(--muted);font-size:.82rem}
+footer .wide{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-top:1px solid var(--line);padding-top:2rem}
+</style>
+</head>
+<body>
+<header class="hd" data-header><div class="wrap">
+  <a class="logo" href="#topo"><b>Varanda do Mar</b><small>Hotel boutique</small></a>
+  <nav class="nav" id="menu" aria-label="Principal"><a href="#suites">Suítes</a><a href="#experiencias">Experiências</a><a href="#avaliacoes">Avaliações</a><a href="#reservar">Reservar</a></nav>
+  <a class="btn" href="#reservar">Reservar direto</a>
+  <button class="menu-btn" data-menu-toggle aria-controls="menu" aria-expanded="false">Menu</button>
+</div></header>
+
+<main id="topo">
+  <section class="hero" id="hero" aria-labelledby="t">
+    <div class="bg" id="bg">
+      <div class="on"><video data-src="https://assets.mixkit.co/videos/44500/44500-1080.mp4" data-src-mobile="https://assets.mixkit.co/videos/44500/44500-720.mp4" poster="https://assets.mixkit.co/videos/44500/44500-thumb-720-0.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div>
+      <div><img src="https://images.unsplash.com/photo-1501117716987-c8c394bb29df?auto=format&fit=crop&w=2000&q=75" alt="" loading="lazy"></div>
+      <div><img src="https://images.unsplash.com/photo-1624323121558-b5b3f500cf62?auto=format&fit=crop&w=2000&q=75" alt="" loading="lazy"></div>
+      <div><img src="https://images.unsplash.com/photo-1779942578818-3c96706221a2?auto=format&fit=crop&w=2000&q=75" alt="" loading="lazy"></div>
+    </div>
+    <div class="wrap">
+      <div>
+        <span class="k">12 suítes · todas com varanda</span>
+        <h1 id="t" class="pf">Acorde com <em>o som do mar</em> entrando pela varanda.</h1>
+        <p id="sub">Um hotel pequeno de propósito. Café servido no seu horário, rede na varanda e o pôr do sol mais bonito da costa.</p>
+      </div>
+      <form class="book" id="reservar" data-whatsapp="Olá! Quero consultar disponibilidade no Varanda do Mar." aria-label="Consultar disponibilidade">
+        <h2 class="pf">Reserve direto</h2>
+        <div class="row"><label>Entrada<input type="date" name="entrada" id="in" data-label="Entrada" required></label><label>Saída<input type="date" name="saida" id="out" data-label="Saída" required></label></div>
+        <div class="row"><label>Suíte<select name="suite" id="suiteSel" data-label="Suíte"><option value="690">Suíte Brisa</option><option value="980">Suíte Terraço</option><option value="1450">Casa da Praia</option></select></label><label>Hóspedes<select name="hospedes" data-label="Hóspedes"><option>2 adultos</option><option>1 adulto</option><option>2 adultos + 1 criança</option><option>4 pessoas</option></select></label></div>
+        <div class="tot"><span id="nights">Escolha as datas</span><b id="total">R$ 690 <small style="font-size:.8rem;font-family:Jost">/ noite</small></b></div>
+        <button class="btn" type="submit">Consultar disponibilidade</button>
+      </form>
+    </div>
+    <div class="strip">
+      <div class="thumbs" id="thumbs" role="group" aria-label="Ambientes do hotel">
+        <button class="thumb" type="button" aria-pressed="true"><img src="https://assets.mixkit.co/videos/44500/44500-thumb-360-0.jpg" alt=""><span><small>01</small><strong>Pôr do sol</strong></span><span class="bar"><i></i></span></button>
+        <button class="thumb" type="button" aria-pressed="false"><img src="https://images.unsplash.com/photo-1501117716987-c8c394bb29df?auto=format&fit=crop&w=200&q=60" alt=""><span><small>02</small><strong>Suíte Brisa</strong></span><span class="bar"><i></i></span></button>
+        <button class="thumb" type="button" aria-pressed="false"><img src="https://images.unsplash.com/photo-1624323121558-b5b3f500cf62?auto=format&fit=crop&w=200&q=60" alt=""><span><small>03</small><strong>Suíte Terraço</strong></span><span class="bar"><i></i></span></button>
+        <button class="thumb" type="button" aria-pressed="false"><img src="https://images.unsplash.com/photo-1779942578818-3c96706221a2?auto=format&fit=crop&w=200&q=60" alt=""><span><small>04</small><strong>Casa da Praia</strong></span><span class="bar"><i></i></span></button>
+      </div>
+      <div class="score"><b>4,9</b><span>nota média de<br>1.280 hóspedes</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wide manifest">
+      <div><span class="k" style="color:var(--olive)">O hotel</span><p class="big" style="margin-top:1.2rem">Doze suítes, uma praia e nenhuma pressa. <span>Aqui o café é servido quando você acorda e a recepção te chama pelo nome.</span></p></div>
+      <div class="facts">
+        <div><b data-count="12">12</b><span>suítes com varanda</span></div>
+        <div><b>30 s</b><span>até a areia</span></div>
+        <div><b>7h–13h</b><span>café da manhã</span></div>
+        <div><b>4,9</b><span>nota dos hóspedes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="suites" class="sec" style="padding-top:0">
+    <div class="wide">
+      <span class="k" style="color:var(--olive)">Suítes</span>
+      <h2 class="h2 pf lt">Três jeitos <em>de ficar.</em></h2>
+      <div class="stack">
+        <article class="suite" style="--i:0"><img src="https://images.unsplash.com/photo-1501117716987-c8c394bb29df?auto=format&fit=crop&w=2000&q=75" alt="Suíte com cama de casal e porta de vidro aberta para a varanda e o mar" loading="lazy">
+          <div class="in"><div><span class="k">32 m² · até 2 pessoas</span><h3 class="pf">Suíte Brisa</h3><p>Cama king, varanda com rede e vista lateral para o mar. Ideal para casais.</p></div>
+          <div class="card"><div class="amen"><span>Ar-condicionado</span><span>Wi-Fi</span><span>Café na varanda</span></div><div class="from"><div><b>R$ 690</b> <small>/ noite</small></div><a class="btn" href="#reservar" data-pick="0">Reservar esta</a></div></div></div></article>
+        <article class="suite" style="--i:1"><img src="https://images.unsplash.com/photo-1624323121558-b5b3f500cf62?auto=format&fit=crop&w=2000&q=75" alt="Suíte ampla com janela para o mar" loading="lazy">
+          <div class="in"><div><span class="k">48 m² · até 3 pessoas</span><h3 class="pf">Suíte Terraço</h3><p>Terraço privativo com ofurô aquecido e espreguiçadeiras de frente para a praia.</p></div>
+          <div class="card"><div class="amen"><span>Ofurô</span><span>Frigobar incluso</span><span>Vista frontal</span></div><div class="from"><div><b>R$ 980</b> <small>/ noite</small></div><a class="btn" href="#reservar" data-pick="1">Reservar esta</a></div></div></div></article>
+        <article class="suite" style="--i:2"><img src="https://images.unsplash.com/photo-1779942578818-3c96706221a2?auto=format&fit=crop&w=2000&q=75" alt="Varanda com coqueiros e o mar ao fundo" loading="lazy">
+          <div class="in"><div><span class="k">70 m² · até 4 pessoas</span><h3 class="pf">Casa da Praia</h3><p>Bangalô com dois quartos, sala e acesso direto à areia. Perfeito para famílias.</p></div>
+          <div class="card"><div class="amen"><span>2 quartos</span><span>Cozinha</span><span>Pé na areia</span></div><div class="from"><div><b>R$ 1.450</b> <small>/ noite</small></div><a class="btn" href="#reservar" data-pick="2">Reservar esta</a></div></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencias" class="exp">
+    <img src="https://images.unsplash.com/photo-1593873948883-55f40de2d4c4?auto=format&fit=crop&w=2000&q=75" alt="Mesa posta na varanda de frente para o mar" loading="lazy">
+    <div class="wide">
+      <span class="k">Experiências</span>
+      <h2 class="h2 pf">Dias que você vai <em>contar depois.</em></h2>
+      <div class="exps">
+        <article><div class="n">i.</div><h3>Café sem relógio</h3><p>Servido na varanda, das 7h às 13h, com pão de fermentação natural.</p></article>
+        <article><div class="n">ii.</div><h3>Caiaque ao nascer do sol</h3><p>Saída até a ilha em frente, com guia local.</p></article>
+        <article><div class="n">iii.</div><h3>Jantar na areia</h3><p>Mesa à luz de tochas, menu do chef e peixe do dia.</p></article>
+        <article><div class="n">iv.</div><h3>Spa com vista</h3><p>Massagens com óleos da Mata Atlântica, de frente para o mar.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="avaliacoes" class="sec">
+    <div class="wide rev">
+      <div class="score2"><span class="k" style="color:var(--olive)">Avaliações (exemplos)</span><b>4,9</b><div class="stars" aria-label="5 estrelas">★★★★★</div><p class="lead" style="margin:0">Nota média de 1.280 hóspedes.</p></div>
+      <div>
+        <div class="quote" id="quote">
+          <figure class="on"><blockquote>“A varanda vale cada centavo. Dormimos com a porta aberta ouvindo as ondas.”</blockquote><figcaption>Hóspede fictícia · Suíte Brisa</figcaption></figure>
+          <figure><blockquote>“O jantar na areia foi o pedido de casamento perfeito. Equipe impecável.”</blockquote><figcaption>Hóspede fictício · Suíte Terraço</figcaption></figure>
+          <figure><blockquote>“Viemos com as crianças e já reservamos o próximo verão na Casa da Praia.”</blockquote><figcaption>Hóspede fictícia · Casa da Praia</figcaption></figure>
+        </div>
+        <div class="dots" id="dots"><button type="button" aria-pressed="true" aria-label="Avaliação 1"></button><button type="button" aria-pressed="false" aria-label="Avaliação 2"></button><button type="button" aria-pressed="false" aria-label="Avaliação 3"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wide final">
+      <img src="https://images.unsplash.com/photo-1577135733242-0d8b9cdf584f?auto=format&fit=crop&w=2000&q=75" alt="" loading="lazy">
+      <span class="k" style="color:#f0b78f">Reserva direta</span>
+      <h2 class="h2 pf">Reserve direto e ganhe <em>o jantar de boas-vindas.</em></h2>
+      <p class="lead">Sem taxa de plataforma. Você fala com a recepção e confirma na hora pelo WhatsApp.</p>
+      <a class="btn" href="#reservar">Escolher datas</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wide"><span>© Varanda do Mar · Hotel fictício, modelo de demonstração.</span><span>Valores e avaliações ilustrativos.</span></div></footer>
+<script src="../assets/base.js" defer></script>
+<script>
+(function(){
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Cenas da abertura
+  var scenes=[].slice.call(document.querySelectorAll("#bg>div")),thumbs=[].slice.call(document.querySelectorAll("#thumbs .thumb")),h1=document.getElementById("t"),hero=document.getElementById("hero");
+  var titles=['Acorde com <em>o som do mar</em> entrando pela varanda.','Uma rede, <em>uma brisa</em> e nada para fazer.','Um terraço <em>só seu</em> de frente para a praia.','A família inteira <em>com os pés na areia.</em>'];
+  var cur=0,timer;
+  function go(i){
+    if(i===cur)return;cur=i;
+    scenes.forEach(function(s,j){s.classList.toggle("on",j===i)});
+    thumbs.forEach(function(t,j){t.setAttribute("aria-pressed",String(j===i))});
+    h1.classList.add("swap");setTimeout(function(){h1.innerHTML=titles[i];h1.classList.remove("swap")},350);
+    if(i>0)document.getElementById("suiteSel").selectedIndex=i-1,calc();
+    restart();
+  }
+  function restart(){clearTimeout(timer);if(!reduce)timer=setTimeout(function(){go((cur+1)%scenes.length)},7000);
+    thumbs.forEach(function(t){var b=t.querySelector(".bar i");b.style.animation="none";b.offsetWidth;b.style.animation=""});}
+  thumbs.forEach(function(t,j){t.addEventListener("click",function(){go(j)})});
+  hero.addEventListener("mouseenter",function(){clearTimeout(timer);hero.classList.add("paused")});
+  hero.addEventListener("mouseleave",function(){hero.classList.remove("paused");restart()});
+  hero.addEventListener("focusin",function(){clearTimeout(timer);hero.classList.add("paused")});
+  if(reduce)hero.classList.add("paused");else restart();
+  // Preço da estadia
+  var inp=document.getElementById("in"),out=document.getElementById("out"),sel=document.getElementById("suiteSel");
+  var today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());inp.min=today.toISOString().slice(0,10);
+  function calc(){
+    var p=+sel.value,n=(inp.value&&out.value)?Math.round((new Date(out.value)-new Date(inp.value))/864e5):0;
+    if(inp.value)out.min=inp.value;
+    if(n>0){document.getElementById("nights").textContent=n+(n>1?" noites":" noite")+" · "+sel.options[sel.selectedIndex].text;document.getElementById("total").textContent="R$ "+(p*n).toLocaleString("pt-BR")}
+    else{document.getElementById("nights").textContent="Escolha as datas";document.getElementById("total").innerHTML="R$ "+p.toLocaleString("pt-BR")+' <small style="font-size:.8rem;font-family:Jost">/ noite</small>'}
+  }
+  [inp,out,sel].forEach(function(e){e.addEventListener("change",calc)});
+  document.querySelectorAll("[data-pick]").forEach(function(a){a.addEventListener("click",function(){sel.selectedIndex=+a.dataset.pick;calc()})});
+  // Avaliações
+  var figs=[].slice.call(document.querySelectorAll("#quote figure")),dots=[].slice.call(document.querySelectorAll("#dots button")),q=0,qt;
+  function showQ(i){q=i;figs.forEach(function(f,j){f.classList.toggle("on",j===i)});dots.forEach(function(d,j){d.setAttribute("aria-pressed",String(j===i))});clearTimeout(qt);if(!reduce)qt=setTimeout(function(){showQ((q+1)%figs.length)},6000)}
+  dots.forEach(function(d,j){d.addEventListener("click",function(){showQ(j)})});showQ(0);
+})();
+</script>
+</body>
+</html>

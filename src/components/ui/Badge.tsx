@@ -12,16 +12,14 @@ export function Badge({ children, tone = "light", className }: BadgeProps) {
     <p
       data-thread
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold",
-        tone === "dark"
-          ? "border-white/15 bg-white/5 text-accent"
-          : "border-primary/20 bg-primary-soft text-primary",
+        "flex items-center gap-2.5 text-sm font-semibold",
+        tone === "dark" ? "text-accent" : "text-primary",
         className,
       )}
     >
       <span
         aria-hidden="true"
-        className={cn("size-1.5 rounded-full", tone === "dark" ? "bg-accent" : "bg-primary")}
+        className={cn("h-px w-6", tone === "dark" ? "bg-accent" : "bg-primary")}
       />
       {children}
     </p>
