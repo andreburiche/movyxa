@@ -11,6 +11,7 @@ export interface Project {
   /** Cor de destaque do mockup (hex). */
   accent: string;
   mockup: ProjectMockupVariant;
+  /** Sem link: sistema já entregue, de uso interno do cliente (acesso restrito). */
   href?: string;
 }
 
@@ -111,6 +112,7 @@ export const projects: Project[] = [
     icon: Landmark,
     accent: "#8be03c",
     mockup: "transparency",
+    href: `${camaraDemo}#transparencia`,
   },
   {
     slug: "legislacao",
@@ -120,6 +122,7 @@ export const projects: Project[] = [
     icon: Scale,
     accent: "#2fc35a",
     mockup: "services",
+    href: `${camaraDemo}#legislacao`,
   },
   {
     slug: "formularios-interativos",

@@ -6,7 +6,7 @@ import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/cn";
 
 /** Botão flutuante de contato: aparece depois que o visitante rola além do topo. */
-export function FloatingCta() {
+export function FloatingCta({ href = siteConfig.contact.href }: { href?: string }) {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export function FloatingCta() {
 
   return (
     <a
-      href={siteConfig.contact.href}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chamar a MOVYXA no WhatsApp (abre em nova aba)"

@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, LockKeyhole } from "lucide-react";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -20,7 +20,7 @@ export function Projects() {
           id="projetos-title"
           align="split"
           title="O que já desenvolvemos."
-          description="Três deles você abre agora mesmo. Se a sua necessidade não está aqui, a gente desenvolve."
+          description="Alguns você abre agora mesmo. Os de uso interno já foram entregues e têm acesso restrito."
         />
 
         <ul className="mt-12 lg:mt-16">
@@ -56,6 +56,20 @@ export function Projects() {
                   {name}
                 </span>
                 <span className="mt-1.5 block max-w-[44ch] leading-relaxed text-text-secondary">{description}</span>
+                <span className="mt-2.5 flex items-center gap-2 text-sm font-semibold text-primary">
+                  {href ? (
+                    <>
+                      <ArrowUpRight aria-hidden="true" className="size-4" />
+                      Ver demonstração
+                    </>
+                  ) : (
+                    <>
+                      <LockKeyhole aria-hidden="true" className="size-4" />
+                      Entregue, com acesso restrito
+                    </>
+                  )}
+                </span>
+                {!href && <span className="sr-only"> Pedir algo parecido no WhatsApp</span>}
               </SmartLink>
             </li>
           ))}

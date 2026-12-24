@@ -5,7 +5,10 @@ import { SmartLink } from "@/components/ui/SmartLink";
 import { legalLinks, mainNav, siteConfig, socialLinks } from "@/data/site";
 import { CurrentYear } from "./CurrentYear";
 
-const footerNav = mainNav.filter((item) => item.href !== "/#inicio");
+const footerNav = [
+  ...mainNav.filter((item) => item.href !== "/#inicio"),
+  { label: "Sites para pequenos negócios", href: "/sites/" },
+];
 
 const linkClass = "inline-flex min-h-11 items-center transition-colors hover:text-white";
 

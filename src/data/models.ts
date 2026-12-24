@@ -54,3 +54,17 @@ export const siteModels: SiteModel[] = [
   { segment: "Serviços e obras", name: "Ferreira Reformas e Elétrica", feature: "Orçamento online", href: `${base}/servicos`, image: `${base}/servicos-0.jpg`, icon: Hammer },
   { segment: "Lojas e comércio", name: "Empório Lagoa Presentes", feature: "Vitrine com reserva", href: `${base}/loja`, image: `${base}/loja-0.jpg`, icon: Gift },
 ];
+
+/** Página /sites (pequenos negócios): começa pelos mais comuns; ficam de fora câmaras e software. */
+const SMALL_BUSINESS = [
+  "Barbearia Navalha de Ouro",
+  "Sabor da Praça Lanches",
+  "Patas & Cia Pet Center",
+  "Auto Center Rota 106",
+  "Empório Lagoa Presentes",
+  "Ferreira Reformas e Elétrica",
+  "Coado Café",
+  "Varanda do Mar Hotel",
+  "Maré Charter",
+];
+export const smallBusinessModels = SMALL_BUSINESS.flatMap((name) => siteModels.filter((model) => model.name === name));
